@@ -35,6 +35,8 @@ public class P1Bullet {
         g.drawImage(bullet,x, y,null);
     }
 
+    
+
 
     
 }

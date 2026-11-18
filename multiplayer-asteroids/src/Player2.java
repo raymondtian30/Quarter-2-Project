@@ -1,15 +1,19 @@
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
+
 public class Player2 {
 
-    private int x, y, lives;
-    public int P2x, P2y;
+    
+   
+    public double x, y;
+    public int lives;
     private double angle;
-    private BufferedImage redShip;
+    private BufferedImage greenShip;
 
     public Player2(int x, int y, int lives) {
         this.x = x;
@@ -18,18 +22,23 @@ public class Player2 {
         angle = 0;
 
         try {
-            redShip = ImageIO.read(new File("redspaceship.jpg"));
+            greenShip = ImageIO.read(new File("assets/redspaceship.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
+
     }
 
     public void draw(Graphics g) {
+        Graphics2D g2 = (Graphics2D) g;
         
-    
-
-        
+        g2.rotate(Math.toRadians(angle), (int)x + 30, (int)y + 30);
+        g2.drawImage(greenShip, (int)x, (int)y, 60, 60, null);
+        g2.rotate(-Math.toRadians(angle), (int)x + 30, (int)y + 30);
     }
+
+   
+
 
     public void rotateLeft() {
         angle -= 5;
@@ -39,27 +48,26 @@ public class Player2 {
         angle += 5;
     }
 
-    public void moveUp() {
-        if (y > 0) {
-            y -= 5;
+    public void moveForward() {
+        double predictionX = x + 5 * Math.sin(Math.toRadians(angle));
+        double predictionY = y - 5 * Math.cos(Math.toRadians(angle));
+        
+        if (predictionX > 0 && predictionX + 60 < 1200 && predictionY > 0 && predictionY + 60 < 900) {
+            x = predictionX;
+            y = predictionY;
         }
     }
 
-    public void moveDown() {
-        if (y + 120 < 900) {
-            y += 5;
+    public void moveBack() {
+        double predictionX = x - 5 * Math.sin(Math.toRadians(angle));
+        double predictionY = y + 5 * Math.cos(Math.toRadians(angle));
+        
+        if (predictionX > 0 && predictionX + 60 < 1200 && predictionY > 0 && predictionY + 60 < 900) {
+            x = predictionX;
+            y = predictionY;
         }
     }
 
-    public void moveLeft() {
-        if (x - 5 > 0) {
-            x -= 5;
-        }
-    }
+    
 
-    public void moveRight() {
-        if (x + 55 < 1200) {
-            x += 5;
-        }
-    }
 }

@@ -25,8 +25,8 @@ public class Screen extends JPanel implements KeyListener{
 		setLayout(null);
 
 
-		player1 = new Player1(800, 400, 3);
-        player2 = new Player2(400, 400, 3);
+		player1 = new Player1(400, 400, 3);
+        player2 = new Player2(800, 400, 3);
 		
 	
 
@@ -67,18 +67,18 @@ public class Screen extends JPanel implements KeyListener{
 	public void keyPressed(KeyEvent e){
 		
         if (e.getKeyCode() == 87){   
-			player1.moveUp();
+			player1.moveForward();
 		}
 		
 		if (e.getKeyCode() == 83){  
-			player1.moveDown();
+			player1.moveBack();
 		}
 		if (e.getKeyCode() == 65){   
-			player1.moveLeft();
+			player1.rotateLeft();
 		}
 
 		if (e.getKeyCode() == 68){   
-			player1.moveRight();
+			player1.rotateRight();
 		}
 	
 		
@@ -86,19 +86,29 @@ public class Screen extends JPanel implements KeyListener{
         
         
         if (e.getKeyCode() == 38){   
-			player2.moveUp();
+			player2.moveForward();
 		}
 		
 		if (e.getKeyCode() == 40){  
-			player2.moveDown();
+			player2.moveBack();
 		}
 		if (e.getKeyCode() == 37){   
-			player2.moveLeft();
+			player2.rotateLeft();
 		}
 
 		if (e.getKeyCode() == 39){   
-			player2.moveRight();
+			player2.rotateRight();
 		}
+
+		if (e.getKeyCode() == 32){   
+			
+		}
+
+		if (e.getKeyCode() == 76){   
+			//p2
+		}
+
+		
 
 		repaint();
 		
