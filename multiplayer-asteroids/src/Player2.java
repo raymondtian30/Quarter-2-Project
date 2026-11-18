@@ -40,6 +40,11 @@ public class Player2 {
    
 
 
+    // shoot a bullet from the center of the ship
+    public P2Bullet shoot() {
+        return new P2Bullet(x + 30, y + 30);
+    }
+
     public void rotateLeft() {
         angle -= 5;
     }

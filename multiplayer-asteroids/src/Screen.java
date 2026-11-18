@@ -1,21 +1,28 @@
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.JPanel;
+import javax.swing.Timer;
 
 
 
 
 
 
-public class Screen extends JPanel implements KeyListener{
+public class Screen extends JPanel implements KeyListener, ActionListener{
 
 
 	
 	private Player1 player1;
     private Player2 player2;
+	// each player can have up to 20 bullets on screen, empty spots are null
+	private P1Bullet[] p1Bullets;
+	private P2Bullet[] p2Bullets;
+	private Timer timer;
 	//private Asteroid asteroid;
 	
 
@@ -27,6 +34,13 @@ public class Screen extends JPanel implements KeyListener{
 
 		player1 = new Player1(400, 400, 3);
         player2 = new Player2(800, 400, 3);
+
+		p1Bullets = new P1Bullet[20];
+		p2Bullets = new P2Bullet[20];
+
+		// move the bullets about 60 times a second
+		timer = new Timer(16, this);
+		timer.start();
 		
 	
 
@@ -54,6 +68,18 @@ public class Screen extends JPanel implements KeyListener{
 		// draw the player and obstacle
 		player1.draw(g);
         player2.draw(g);
+
+		// draw the bullets
+		for (int i = 0; i < p1Bullets.length; i++) {
+			if (p1Bullets[i] != null) {
+				p1Bullets[i].draw(g);
+			}
+		}
+		for (int i = 0; i < p2Bullets.length; i++) {
+			if (p2Bullets[i] != null) {
+				p2Bullets[i].draw(g);
+			}
+		}
 		
 
 
@@ -101,11 +127,22 @@ public class Screen extends JPanel implements KeyListener{
 		}
 
 		if (e.getKeyCode() == 32){   
-			
+			// put the bullet in the first empty spot
+			for (int i = 0; i < p1Bullets.length; i++) {
+				if (p1Bullets[i] == null) {
+					p1Bullets[i] = player1.shoot();
+					break;
+				}
+			}
 		}
 
 		if (e.getKeyCode() == 76){   
-			//p2
+			for (int i = 0; i < p2Bullets.length; i++) {
+				if (p2Bullets[i] == null) {
+					p2Bullets[i] = player2.shoot();
+					break;
+				}
+			}
 		}
 
 		
@@ -115,6 +152,28 @@ public class Screen extends JPanel implements KeyListener{
 	}
 
 
+
+
+	// called by the timer: move every bullet and remove the ones that left the screen
+	public void actionPerformed(ActionEvent e){
+		for (int i = 0; i < p1Bullets.length; i++) {
+			if (p1Bullets[i] != null) {
+				p1Bullets[i].move();
+				if (p1Bullets[i].isOffScreen()) {
+					p1Bullets[i] = null;
+				}
+			}
+		}
+		for (int i = 0; i < p2Bullets.length; i++) {
+			if (p2Bullets[i] != null) {
+				p2Bullets[i].move();
+				if (p2Bullets[i].isOffScreen()) {
+					p2Bullets[i] = null;
+				}
+			}
+		}
+		repaint();
+	}
 
 
 	// You must have method signatures for all methods that are
