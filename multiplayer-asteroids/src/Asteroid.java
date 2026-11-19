@@ -22,7 +22,7 @@ public class Asteroid {
 
         //Instantiate the image object 
         try {
-            asteroid = ImageIO.read(new File("asteroid.png"));
+            asteroid = ImageIO.read(new File("assets/asteroid.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }

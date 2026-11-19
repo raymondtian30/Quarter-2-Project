@@ -74,11 +74,11 @@ public class Screen extends JPanel implements KeyListener{
 			player1.moveBack();
 		}
 		if (e.getKeyCode() == 65){   
-			player1.rotateLeft();
+			player1.moveLeft();
 		}
 
 		if (e.getKeyCode() == 68){   
-			player1.rotateRight();
+			player1.moveRight();
 		}
 	
 		
@@ -93,11 +93,11 @@ public class Screen extends JPanel implements KeyListener{
 			player2.moveBack();
 		}
 		if (e.getKeyCode() == 37){   
-			player2.rotateLeft();
+			player2.moveLeft();
 		}
 
 		if (e.getKeyCode() == 39){   
-			player2.rotateRight();
+			player2.moveRight();
 		}
 
 		if (e.getKeyCode() == 32){   
