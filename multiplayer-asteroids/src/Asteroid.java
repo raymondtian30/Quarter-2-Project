@@ -36,7 +36,7 @@ public class Asteroid {
     public void moveAsteroid() {
 
         if (!split) {
-            x += dx; // Moves left by 5
+            y += dx; // Moves left by 5
         } else {
             // Example behavior when split: move diagonally
             x += dx;
