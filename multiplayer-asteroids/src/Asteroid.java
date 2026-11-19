@@ -16,27 +16,27 @@ public class Asteroid {
     private int dx,dy;
 
 
-    // Constructor
-    public Asteroid(int x, int y) {
-        // initialize the instance variables
-        
-        boolean split = false;
+    private int size; // 3 = large, 2 = medium, 1 = small
+
+    // Constructor: position, size, and the direction it moves
+    public Asteroid(int x, int y, int size, int dx, int dy) {
         this.x = x;
         this.y = y;
+        this.size = size;
+        this.dx = dx;
+        this.dy = dy;
 
-
-        //Instantiate the image object 
         try {
             asteroid = ImageIO.read(new File("assets/asteroid.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
-        
     }
-    public void moveAsteroid() {
 
+    public void moveAsteroid() {
+       
         if (!split) {
-            y += dx; // Moves left by 5
+            y += dx; // Moves down by 5
         } else {
             // Example behavior when split: move diagonally
             x += dx;
@@ -46,14 +46,29 @@ public class Asteroid {
     public int getSplit(){
         return splitCount;
     }
-    public void updateSplit(){
-        splitCount += 1;
+    private int randomSpeed() {
+        int speed = 0;
+        while (speed == 0) {
+            speed = (int)(Math.random() * 7) - 3;
+        }
+        return speed;
     }
+    
+    public Asteroid[] split() {
+        if (size <= 1) {
+            return new Asteroid[0];
+        }
 
-
+        Asteroid[] pieces = new Asteroid[2];
+        pieces[0] = new Asteroid(x, y, size - 1, randomSpeed(), randomSpeed());
+        pieces[1] = new Asteroid(x, y, size - 1, randomSpeed(), randomSpeed());
+        return pieces;
+    }
+    
     // draw the obstacle
     public void draw(Graphics g) {
-        g.drawImage(asteroid,x, y,null);
+        //add something here to make size increment less as the object becomes smaller
+        g.drawImage(asteroid, x, y, size * 30, size * 30, null);
     }
 
 
