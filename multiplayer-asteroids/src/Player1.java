@@ -10,9 +10,12 @@ public class Player1 {
 
     
    
-    public double x, y;
-    public int lives;
+    public int x, y, lives, score;
+    
+    
+
     private double angle;
+    
     private BufferedImage greenShip;
 
     public Player1(int x, int y, int lives) {
@@ -45,8 +48,12 @@ public class Player1 {
         return new P1Bullet(x + 30, y + 30);
     }
 
+    public int getScore(){
+        return (score);
+    }
+
    public void moveLeft() {
-        double predictionX = x - 5;
+        int predictionX = x - 5;
         
         
         if (predictionX > 0 && predictionX + 60 < 1200 ) {
@@ -56,7 +63,7 @@ public class Player1 {
     }
 
     public void moveRight() {
-        double predictionX = x + 5;
+        int predictionX = x + 5;
        
         
         if (predictionX > 0 && predictionX + 60 < 1200) {
@@ -67,7 +74,7 @@ public class Player1 {
 
     public void moveForward() {
         
-        double predictionY = y - 5;
+        int predictionY = y - 5;
         
         if (predictionY > 0 && predictionY + 60 < 900) {
             
@@ -77,7 +84,7 @@ public class Player1 {
 
     public void moveBack() {
         
-        double predictionY = y + 5;
+        int predictionY = y + 5;
         
         if (predictionY > 0 && predictionY + 60 < 900) {
             

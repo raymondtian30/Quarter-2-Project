@@ -63,6 +63,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 
                 // draw the background
 		drawBackground(g);
+		writeText(g);
 
 
 		// draw the player and obstacle
@@ -89,6 +90,14 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 		g.setColor(Color.BLACK);
 		g.fillRect(0, 0, 1200, 900);
 	}
+
+	public void writeText(Graphics g){
+		g.setColor(Color.WHITE);
+		g.drawString("PLAYER ONE SCORE: " + player1.getScore(), 100, 50);
+		g.drawString("PLAYER TWO SCORE: " + player2.getScore(), 900, 50);
+	}
+
+	
 	
 	public void keyPressed(KeyEvent e){
 		
