@@ -1,40 +1,36 @@
+import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
 
 
 public class P2Bullet {
 
 
     //Instance Variables
-    private int x, y;
-    private BufferedImage bullet;
+    private double x, y;
 
 
-    // Constructor
-    public P2Bullet(int x, int y) {
-        // initialize the instance variables
+    // Constructor: starts at (x, y)
+    public P2Bullet(double x, double y) {
         this.x = x;
         this.y = y;
-
-
-        //Instantiate the image object 
-        try {
-            bullet = ImageIO.read(new File("LaserShot.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        
     }
 
 
-    // draw the obstacle
+    // move the bullet 10 pixels straight up
+    public void move() {
+        y -= 10;
+    }
+
+
+    // true once the bullet has left the 1200x900 window
+    public boolean isOffScreen() {
+        return x < 0 || x > 1200 || y < 0 || y > 900;
+    }
+
+
+    // draw the bullet as a dot
     public void draw(Graphics g) {
-        g.drawImage(bullet,x, y,null);
+        g.setColor(Color.RED);
+        g.fillOval((int) x - 3, (int) y - 3, 6, 6);
     }
-
-
-    
 }
