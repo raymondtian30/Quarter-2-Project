@@ -23,7 +23,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 	private P1Bullet[] p1Bullets;
 	private P2Bullet[] p2Bullets;
 	private Timer timer;
-	//private Asteroid asteroid;
+	private Asteroid[] asteroid;
 	
 
 
@@ -84,6 +84,17 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 
 
 	} 
+		public void summonAsteroids(int size){
+			for (int i = 0; i < size; i++){
+				int x = (int)(Math.random() * 1200) + 100; 
+				int y = (int)(Math.random() * 900) + 100;
+				asteroid[i] = new Asteroid(5,2);
+
+			}
+			
+
+		}
+
 	// color the background
 	private void drawBackground(Graphics g) {
 		g.setColor(Color.BLACK);
