@@ -7,19 +7,14 @@ import javax.imageio.ImageIO;
 
 public class Asteroid {
 
-    //create a split boolean to indicate whether a asteroid is split, and track how many times it has been split
     //Instance Variables
-    private int x, y;
+    private double x, y;    // double so the 45 degree angles stay accurate
+    private double dx, dy;  // how far it moves each frame
     private BufferedImage asteroid;
-    private boolean split;
-    private int splitCount; //use this variable in methods to check how many splits, and update splits
-    private int dx,dy;
-
-
     private int size; // 3 = large, 2 = medium, 1 = small
 
     // Constructor: position, size, and the direction it moves
-    public Asteroid(int x, int y, int size, int dx, int dy) {
+    public Asteroid(double x, double y, int size, double dx, double dy) {
         this.x = x;
         this.y = y;
         this.size = size;
@@ -34,43 +29,42 @@ public class Asteroid {
     }
 
     public void moveAsteroid() {
-       
-        if (!split) {
-            y += dx; // Moves down by 5
-        } else {
-            // Example behavior when split: move diagonally
-            x += dx;
-            y += dy;
-        }
+        x += dx;
+        y += dy;
     }
-    public int getSplit(){
-        return splitCount;
-    }
-    private int randomSpeed() {
-        int speed = 0;
-        while (speed == 0) {
-            speed = (int)(Math.random() * 7) - 3;
-        }
-        return speed;
-    }
-    
+
+    // breaks into 2 smaller asteroids that branch off 45 degrees to each side
+    // returns an empty array if it is already the smallest size
     public Asteroid[] split() {
         if (size <= 1) {
             return new Asteroid[0];
         }
 
+        // the direction and speed this asteroid is moving
+        double angle = Math.atan2(dx,dy);
+        double speed = Math.sqrt(dx * dx + dy * dy); 
+
+
+        // turn 45 degrees each way
+        double leftAngle = angle + Math.toRadians(45);
+        double rightAngle = angle - Math.toRadians(45);
+        //vector drawn from both of these angles resemble a V shape. 
+
         Asteroid[] pieces = new Asteroid[2];
-        pieces[0] = new Asteroid(x, y, size - 1, randomSpeed(), randomSpeed());
-        pieces[1] = new Asteroid(x, y, size - 1, randomSpeed(), randomSpeed());
+        pieces[0] = new Asteroid(x, y, size - 1, speed * Math.cos(leftAngle), speed * Math.sin(leftAngle));
+        pieces[1] = new Asteroid(x, y, size - 1, speed * Math.cos(rightAngle), speed * Math.sin(rightAngle));
         return pieces;
     }
-    
+
+    //getter methods
+    public int getX() { return (int) x; }
+    public int getY() { return (int) y; }
+    public int getSize() { return size; }
+    public int getWidth() { return size * 30; }
+
+
     // draw the obstacle
     public void draw(Graphics g) {
-        //add something here to make size increment less as the object becomes smaller
-        g.drawImage(asteroid, x, y, size * 30, size * 30, null);
+        g.drawImage(asteroid, (int) x, (int) y, size * 30, size * 30, null);
     }
-
-
-    
 }
