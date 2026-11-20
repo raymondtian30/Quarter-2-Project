@@ -34,20 +34,20 @@
 
 ## 2. Constructors
 
-- `Screen()` — Creates the players, ArrayLists, and key listener.
+- `Screen()` — Creates the players, Arrays, and key listener.
 - `Player1(int x, int y, int lives)` / `Player2(int x, int y, int lives)` — Set the starting position and lives, and load the ship image.
 - `P1Bullet(int x, int y)` / `P2Bullet(int x, int y)` — Set the bullet's starting position and load the laser image.
 - `Asteroid(int x, int y, int size, int speed, int angle)` — Sets the asteroid's position, size, speed, and angle.
 
 ## 3. Arrays
 
-We will use ArrayLists to store multiple objects.
+We will use Arrays to store multiple objects.
 
-- `ArrayList<Asteroid> asteroids` — Stores all active asteroids.
-- `ArrayList<P1Bullet> p1Bullets` — Stores Player 1's active bullets.
-- `ArrayList<P2Bullet> p2Bullets` — Stores Player 2's active bullets.
+- `Array<Asteroid> asteroids` — Stores all active asteroids.
+- `Array<P1Bullet> p1Bullets` — Stores Player 1's active bullets.
+- `Array<P2Bullet> p2Bullets` — Stores Player 2's active bullets.
 
-We will use loops to move, draw, and check collisions for each object. ArrayLists make it easy to add and remove asteroids and bullets during the game.
+We will use loops to move, draw, and check collisions for each object. Arrays make it easy to add and remove asteroids and bullets during the game.
 
 ## 4. Game Logic
 
