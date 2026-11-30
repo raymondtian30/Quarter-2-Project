@@ -19,7 +19,7 @@ public class P2Bullet {
         this.y = y;
 
         try {
-            laser = ImageIO.read(new File("assets/redlaserShot.png"));
+            laser = ImageIO.read(new File("assets/redLaserShot.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -43,4 +43,8 @@ public class P2Bullet {
         g.drawImage(laser, x-25, y+5, 20, 20, null);
         g.drawImage(laser, x+5, y+5, 20, 20, null);
     }
+    //getters 
+    public int getX() { return x; }
+    public int getY() { return y; }
+
 }
