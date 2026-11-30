@@ -1,24 +1,34 @@
-import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
 
 
 public class P1Bullet {
 
 
     //Instance Variables
-    private double x, y;
+    private int x, y;
+    private BufferedImage laser;
 
 
     // Constructor: starts at (x, y)
-    public P1Bullet(double x, double y) {
+    public P1Bullet(int x, int y) {
         this.x = x;
         this.y = y;
+
+        try {
+            laser = ImageIO.read(new File("assets/laserShot3.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 
     // move the bullet 10 pixels straight up
     public void move() {
-        y -= 10;
+        y -= 5;
     }
 
 
@@ -30,7 +40,7 @@ public class P1Bullet {
 
     // draw the bullet as a dot
     public void draw(Graphics g) {
-        g.setColor(Color.GREEN);
-        g.fillOval((int) x - 3, (int) y - 3, 6, 6);
+        g.drawImage(laser, x-25, y+5, 20, 20, null);
+        g.drawImage(laser, x+5, y+5, 20, 20, null);
     }
 }

@@ -10,9 +10,12 @@ public class Player1 {
 
     
    
-    public double x, y;
-    public int lives;
+    public int x, y, lives, score;
+    
+    
+
     private double angle;
+    
     private BufferedImage greenShip;
 
     public Player1(int x, int y, int lives) {
@@ -79,6 +82,7 @@ public class Player1 {
             y = predictionY;
         }
     }
+    
 
     
 

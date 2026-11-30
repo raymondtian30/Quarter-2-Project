@@ -10,8 +10,8 @@ public class Player2 {
 
     
    
-    public double x, y;
-    public int lives;
+    public int x, y, lives, score;
+    
     private double angle;
     private BufferedImage greenShip;
 

@@ -23,7 +23,9 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 	private P1Bullet[] p1Bullets;
 	private P2Bullet[] p2Bullets;
 	private Timer timer;
-	//private Asteroid asteroid;
+	private Asteroid[] asteroid;
+		;
+
 	
 
 
@@ -63,6 +65,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 
                 // draw the background
 		drawBackground(g);
+		writeText(g);
 
 
 		// draw the player and obstacle
@@ -80,15 +83,41 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 				p2Bullets[i].draw(g);
 			}
 		}
+		for (int i = 0; i < asteroid.length; i++) {
+		if (asteroid[i] != null) {
+				asteroid[i].draw(g);
+		}
+		}
+
 		
 
 
 	} 
+		public void summonAsteroids(int count){
+			for (int i = 0; i < count; i++){
+			int x = (int)(Math.random() * 1200);
+			int y = (int)(Math.random() * 900);
+			double dx = Math.random() * 4 - 2; // -2 to 2
+			double dy = Math.random() * 4 - 2;
+			asteroid[i] = new Asteroid(x, y, 3, dx, dy);
+		}
+			
+
+		}
+
 	// color the background
 	private void drawBackground(Graphics g) {
 		g.setColor(Color.BLACK);
 		g.fillRect(0, 0, 1200, 900);
 	}
+
+	public void writeText(Graphics g){
+		g.setColor(Color.WHITE);
+		g.drawString("PLAYER ONE SCORE: " + player1.getScore(), 100, 50);
+		g.drawString("PLAYER TWO SCORE: " + player2.getScore(), 900, 50);
+	}
+
+	
 	
 	public void keyPressed(KeyEvent e){
 		
@@ -172,6 +201,12 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 				}
 			}
 		}
+		for (int i = 0; i < asteroid.length; i++) {
+			if (asteroid[i] != null) {
+				asteroid[i].moveAsteroid();
+			}
+		}
+
 		repaint();
 	}
 
