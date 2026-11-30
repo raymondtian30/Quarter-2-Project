@@ -43,17 +43,8 @@ public class Player1 {
    
 
 
-    // shoot a bullet from the center of the ship
-    public P1Bullet shoot() {
-        return new P1Bullet(x + 30, y + 30);
-    }
-
-    public int getScore(){
-        return (score);
-    }
-
    public void moveLeft() {
-        int predictionX = x - 5;
+        double predictionX = x - 5;
         
         
         if (predictionX > 0 && predictionX + 60 < 1200 ) {
@@ -63,7 +54,7 @@ public class Player1 {
     }
 
     public void moveRight() {
-        int predictionX = x + 5;
+        double predictionX = x + 5;
        
         
         if (predictionX > 0 && predictionX + 60 < 1200) {
@@ -74,7 +65,7 @@ public class Player1 {
 
     public void moveForward() {
         
-        int predictionY = y - 5;
+        double predictionY = y - 5;
         
         if (predictionY > 0 && predictionY + 60 < 900) {
             
@@ -84,7 +75,7 @@ public class Player1 {
 
     public void moveBack() {
         
-        int predictionY = y + 5;
+        double predictionY = y + 5;
         
         if (predictionY > 0 && predictionY + 60 < 900) {
             
