@@ -32,43 +32,50 @@ public class Player2 {
     public void draw(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
         
-        g2.rotate(Math.toRadians(angle), (int)x + 30, (int)y + 30);
+        
         g2.drawImage(greenShip, (int)x, (int)y, 60, 60, null);
-        g2.rotate(-Math.toRadians(angle), (int)x + 30, (int)y + 30);
+        
     }
 
    
 
 
-    // shoot a bullet from the center of the ship
-    public P2Bullet shoot() {
-        return new P2Bullet(x + 30, y + 30);
+    public void moveLeft() {
+        double predictionX = x - 5;
+        
+        
+        if (predictionX > 0 && predictionX + 60 < 1200 ) {
+            x = predictionX;
+            
+        }
     }
 
-    public void rotateLeft() {
-        angle -= 5;
-    }
-
-    public void rotateRight() {
-        angle += 5;
+    public void moveRight() {
+        double predictionX = x + 5;
+       
+        
+        if (predictionX > 0 && predictionX + 60 < 1200) {
+            x = predictionX;
+            
+        }
     }
 
     public void moveForward() {
-        double predictionX = x + 5 * Math.sin(Math.toRadians(angle));
-        double predictionY = y - 5 * Math.cos(Math.toRadians(angle));
         
-        if (predictionX > 0 && predictionX + 60 < 1200 && predictionY > 0 && predictionY + 60 < 900) {
-            x = predictionX;
+        double predictionY = y - 5;
+        
+        if (predictionY > 0 && predictionY + 60 < 900) {
+            
             y = predictionY;
         }
     }
 
     public void moveBack() {
-        double predictionX = x - 5 * Math.sin(Math.toRadians(angle));
-        double predictionY = y + 5 * Math.cos(Math.toRadians(angle));
         
-        if (predictionX > 0 && predictionX + 60 < 1200 && predictionY > 0 && predictionY + 60 < 900) {
-            x = predictionX;
+        double predictionY = y + 5;
+        
+        if (predictionY > 0 && predictionY + 60 < 900) {
+            
             y = predictionY;
         }
     }
