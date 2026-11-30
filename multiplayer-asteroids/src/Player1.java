@@ -52,6 +52,20 @@ public class Player1 {
         return (score);
     }
 
+    public int getLives(){
+        return lives;
+    }
+
+    public void loseLife(){
+        if (lives > 0) lives--;
+    }
+
+    // true if this 60x60 ship overlaps the asteroid
+    public boolean isTouching(Asteroid a){
+        return x < a.getX() + a.getWidth() && x + 60 > a.getX()
+            && y < a.getY() + a.getWidth() && y + 60 > a.getY();
+    }
+
    public void moveLeft() {
         int predictionX = x - 5;
         

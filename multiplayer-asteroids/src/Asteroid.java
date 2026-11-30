@@ -31,6 +31,11 @@ public class Asteroid {
     public void moveAsteroid() {
         x += dx;
         y += dy;
+        if (x > 1200) x = -getWidth();
+        if (x < -getWidth()) x = 1200;
+        if (y > 900) y = -getWidth();
+        if (y < -getWidth()) y = 900;
+
     }
 
     // breaks into 2 smaller asteroids that branch off 45 degrees to each side
@@ -41,7 +46,7 @@ public class Asteroid {
         }
 
         // the direction and speed this asteroid is moving
-        double angle = Math.atan2(dx,dy);
+        double angle = Math.atan2(dy,dx);
         double speed = Math.sqrt(dx * dx + dy * dy); 
 
 
@@ -67,4 +72,9 @@ public class Asteroid {
     public void draw(Graphics g) {
         g.drawImage(asteroid, (int) x, (int) y, size * 30, size * 30, null);
     }
+    //returns true if a point is inside the asteroid
+    public boolean contains(int px, int py) {
+        return px >= x && px <= x + getWidth() && py >= y && py <= y + getWidth();
+    }
+
 }
