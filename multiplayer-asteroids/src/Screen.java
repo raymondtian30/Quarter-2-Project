@@ -115,10 +115,11 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 
 		int key = e.getKeyCode();
 
-		// player 1: W A S D to move, SPACE to shoot
+		// player 1: W A S D to move, space to shoot
 		if (key == KeyEvent.VK_W) {
 			player1.moveForward();
 		}
+		
 		if (key == KeyEvent.VK_S) {
 			player1.moveBack();
 		}
@@ -158,16 +159,14 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 	// called by the timer about 60 times a second
 	public void actionPerformed(ActionEvent e) {
 		moveEverything();
-		checkBulletHits();
-		checkPlayerHits();
-		checkNextRound();
+		checkBulletHit();
+		checkPlayerHit();
+		checkRound();
 		checkGameOver();
 		repaint();
 	}
 
-	// Note: the loops below that remove things count BACKWARDS.
-	// Removing moves the last item into the empty spot, and counting
-	// backwards means that item has already been checked.
+	
 
 	private void moveEverything() {
 		for (int i = p1BulletCount - 1; i >= 0; i--) {
@@ -188,7 +187,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 	}
 
 	// a bullet that hits an asteroid splits it and gives the shooter a point
-	private void checkBulletHits() {
+	private void checkBulletHit() {
 		for (int i = asteroidCount - 1; i >= 0; i--) {
 			if (p1BulletHit(asteroids[i])) {
 				player1.score++;
@@ -224,7 +223,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 
 	// an asteroid that hits a player takes a life and is destroyed
 	// (not split, or the pieces would hit the ship again right away)
-	private void checkPlayerHits() {
+	private void checkPlayerHit() {
 		for (int i = asteroidCount - 1; i >= 0; i--) {
 			if (player1.isTouching(asteroids[i])) {
 				player1.loseLife();
@@ -237,7 +236,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 	}
 
 	// start the next round when every asteroid is destroyed
-	private void checkNextRound() {
+	private void checkRound() {
 		if (asteroidCount == 0) {
 			if (round == 4) {
 				gameOver = true; // beat the last round
@@ -266,7 +265,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 	}
 
 
-	// ----- adding and removing -----
+	
 	// To remove item i, copy the last item into spot i and lower the count.
 
 	private void removeP1Bullet(int i) {

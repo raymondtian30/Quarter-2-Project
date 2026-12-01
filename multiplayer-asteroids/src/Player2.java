@@ -13,7 +13,7 @@ public class Player2 {
     public int x, y, lives, score;
     
     private double angle;
-    private BufferedImage greenShip;
+    private BufferedImage redShip;
 
     public Player2(int x, int y, int lives) {
         this.x = x;
@@ -22,7 +22,7 @@ public class Player2 {
         angle = 0;
 
         try {
-            greenShip = ImageIO.read(new File("assets/redspaceship.png"));
+            redShip = ImageIO.read(new File("assets/redspaceship.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -33,7 +33,7 @@ public class Player2 {
         Graphics2D g2 = (Graphics2D) g;
         
         
-        g2.drawImage(greenShip, (int)x, (int)y, 60, 60, null);
+        g2.drawImage(redShip, (int)x, (int)y, 60, 60, null);
         
     }
 
@@ -54,7 +54,9 @@ public class Player2 {
     }
 
     public void loseLife(){
-        if (lives > 0) lives--;
+        if (lives > 0){ 
+            lives--;
+        }
     }
 
     // true if this 60x60 ship overlaps the asteroid
