@@ -87,17 +87,20 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 				p1Bullets[i].draw(g);
 			}
 		}
+
 		for (int i = 0; i < p2Bullets.length; i++) {
 			if (p2Bullets[i] != null) {
 				p2Bullets[i].draw(g);
 			}
 		}
+
 		for (int i = 0; i < asteroid.length; i++) {
-		if (asteroid[i] != null) {
-				asteroid[i].draw(g);
-		}
+			if (asteroid[i] != null) {
+					asteroid[i].draw(g);
+			}
 		}
 
+		
 		if (gameOver) {
 			String winner = "TIE";
 			if (player1.getScore() > player2.getScore()) winner = "PLAYER ONE WINS";
@@ -199,6 +202,16 @@ public class Screen extends JPanel implements KeyListener, ActionListener{
 		repaint();
 		
 	}
+
+
+
+
+
+
+
+
+
+
 
 
 
