@@ -115,39 +115,38 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 
 		int key = e.getKeyCode();
 
-		// player 1: W A S D to move, space to shoot
-		if (key == KeyEvent.VK_W) {
+		// player 1: W A S D to move, SPACE to shoot
+		if (key == 87) { // W
 			player1.moveForward();
 		}
-		
-		if (key == KeyEvent.VK_S) {
+		if (key == 83) { // S
 			player1.moveBack();
 		}
-		if (key == KeyEvent.VK_A) {
+		if (key == 65) { // A
 			player1.moveLeft();
 		}
-		if (key == KeyEvent.VK_D) {
+		if (key == 68) { // D
 			player1.moveRight();
 		}
-		if (key == KeyEvent.VK_SPACE && p1BulletCount < p1Bullets.length) {
+		if (key == 32 && p1BulletCount < p1Bullets.length) { // space
 			p1Bullets[p1BulletCount] = player1.shoot();
 			p1BulletCount++;
 		}
 
 		// player 2: arrow keys to move, L to shoot
-		if (key == KeyEvent.VK_UP) {
+		if (key == 38) { // up arrow
 			player2.moveForward();
 		}
-		if (key == KeyEvent.VK_DOWN) {
+		if (key == 40) { // down arrow
 			player2.moveBack();
 		}
-		if (key == KeyEvent.VK_LEFT) {
+		if (key == 37) { // left arrow
 			player2.moveLeft();
 		}
-		if (key == KeyEvent.VK_RIGHT) {
+		if (key == 39) { // right arrow
 			player2.moveRight();
 		}
-		if (key == KeyEvent.VK_L && p2BulletCount < p2Bullets.length) {
+		if (key == 76 && p2BulletCount < p2Bullets.length) { // L
 			p2Bullets[p2BulletCount] = player2.shoot();
 			p2BulletCount++;
 		}
