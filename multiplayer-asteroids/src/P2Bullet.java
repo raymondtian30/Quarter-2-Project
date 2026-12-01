@@ -44,7 +44,11 @@ public class P2Bullet {
         g.drawImage(laser, x+5, y+5, 20, 20, null);
     }
     //getters 
-    public int getX() { return x; }
-    public int getY() { return y; }
+    public int getX() { 
+        return x; 
+    }
+    public int getY() { 
+        return y; 
+    }
 
 }

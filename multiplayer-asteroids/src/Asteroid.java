@@ -62,10 +62,18 @@ public class Asteroid {
     }
 
     //getter methods
-    public int getX() { return (int) x; }
-    public int getY() { return (int) y; }
-    public int getSize() { return size; }
-    public int getWidth() { return size * 30; }
+    public int getX() { 
+        return (int) x;
+    }
+    public int getY() { 
+        return (int) y; 
+    }
+    public int getSize() { 
+        return size; 
+    }
+    public int getWidth() { 
+        return size * 30; 
+    }
 
 
     // draw the obstacle
@@ -74,7 +82,12 @@ public class Asteroid {
     }
     //returns true if a point is inside the asteroid
     public boolean contains(int px, int py) {
-        return px >= x && px <= x + getWidth() && py >= y && py <= y + getWidth();
-    }
+        //player x and player y
+        boolean  insideX = (px >= x) && (px <= x + getWidth());
+        boolean  insideY = (py >= y) && (py <= y + getWidth());
+    
+    return insideX & insideY;
+}
+
 
 }
