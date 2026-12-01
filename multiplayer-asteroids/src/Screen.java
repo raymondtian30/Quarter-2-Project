@@ -158,8 +158,8 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 	// called by the timer about 60 times a second
 	public void actionPerformed(ActionEvent e) {
 		moveEverything();
-		checkBulletHits();
-		checkPlayerHits();
+		checkBulletHit();
+		checkPlayerHit();
 		checkNextRound();
 		checkGameOver();
 		repaint();
@@ -188,7 +188,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 	}
 
 	// a bullet that hits an asteroid splits it and gives the shooter a point
-	private void checkBulletHits() {
+	private void checkBulletHit() {
 		for (int i = asteroidCount - 1; i >= 0; i--) {
 			if (p1BulletHit(asteroids[i])) {
 				player1.score++;
@@ -224,7 +224,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 
 	// an asteroid that hits a player takes a life and is destroyed
 	// (not split, or the pieces would hit the ship again right away)
-	private void checkPlayerHits() {
+	private void checkPlayerHit() {
 		for (int i = asteroidCount - 1; i >= 0; i--) {
 			if (player1.isTouching(asteroids[i])) {
 				player1.loseLife();
