@@ -62,10 +62,18 @@ public class Asteroid {
     }
 
     //getter methods
-    public int getX() { return (int) x; }
-    public int getY() { return (int) y; }
-    public int getSize() { return size; }
-    public int getWidth() { return size * 30; }
+    public int getX() { 
+        return (int) x;
+    }
+    public int getY() { 
+        return (int) y; 
+    }
+    public int getSize() { 
+        return size; 
+    }
+    public int getWidth() { 
+        return size * 30; 
+    }
 
 
     // draw the obstacle
