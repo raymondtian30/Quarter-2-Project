@@ -66,8 +66,11 @@ public class Asteroid {
 
 
         // turn 45 degrees each way (reference angle is the angle calculated above)
-        double leftAngle = angle + Math.toRadians(45);
-        double rightAngle = angle - Math.toRadians(45);
+        int angleShift = (int)(Math.random() * 16) + 45;
+        
+        double leftAngle = angle + Math.toRadians(angleShift);
+        double rightAngle = angle - Math.toRadians(angleShift);
+        
         //vector drawn from both of these angles resemble a V shape. (from the original angle)
 
         Asteroid[] pieces = new Asteroid[2];
