@@ -12,7 +12,7 @@ public class AsteroidsGame {
 
 	// The array is paired with a count of how many spots are in use.
 	// The asteroids in use are always at the front: index 0 up to count - 1.
-	private Asteroid[] asteroids = new Asteroid[50]; // room for split pieces
+	private Asteroid[] asteroids = new Asteroid[50]; //50 to account for asteroid splitting
 	private int asteroidCount = 0;
 	private String player1ImagePath = "assets/greenspaceship.png";
 	private String player2ImagePath = "assets/redspaceship.png";
@@ -166,7 +166,8 @@ public class AsteroidsGame {
 			int y = (int) (Math.random() * 900);
 			double dx = (Math.random() * 4 - 2) * round; // faster each round
 			double dy = (Math.random() * 4 - 2) * round;
-			addAsteroid(new Asteroid(x, y, 3, dx, dy));
+			Asteroid addAst = new Asteroid(x, y, 3, dx, dy);
+			addAsteroid(addAst);
 		}
 	}
 
@@ -175,16 +176,17 @@ public class AsteroidsGame {
 
 	private void addAsteroid(Asteroid a) {
 		if (asteroidCount < asteroids.length) {
-			asteroids[asteroidCount] = a;
+			asteroids[asteroidCount] = a; //new asteroid in the asteroids array
 			asteroidCount++;
 		}
 	}
 
-	// remove asteroid i by moving the last asteroid into its spot
+	// remove asteroid i by moving the last asteroid into its spot(eradicating it)
 	private void removeAsteroid(int i) {
 		asteroidCount--;
 		asteroids[i] = asteroids[asteroidCount];
 	}
+	
 
 	// replace the asteroid at index i with its smaller pieces
 	private void splitAsteroid(int i) {
