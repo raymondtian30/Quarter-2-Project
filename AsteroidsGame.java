@@ -15,11 +15,13 @@ public class AsteroidsGame {
 	private int asteroidCount = 0;
 	private String player1ImagePath = "assets/greenspaceship.png";
 	private String player2ImagePath = "assets/redspaceship.png";
+	private String shootImage1 = "assets/LaserShot3.png", shootImage2 = "assets/redLaserShot.png";
+	
 
 
 	public AsteroidsGame() {
-		player1 = new Player(400, 400, 3, player1ImagePath, "assets/LaserShot3.png");
-		player2 = new Player(800, 400, 3, player2ImagePath, "assets/redLaserShot.png");
+		player1 = new Player(400, 400, 3, player1ImagePath, shootImage1);
+		player2 = new Player(800, 400, 3, player2ImagePath, shootImage2 );
 
 		summonAsteroids(5);
 	}
