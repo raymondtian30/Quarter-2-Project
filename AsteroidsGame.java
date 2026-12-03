@@ -7,6 +7,7 @@ public class AsteroidsGame {
 	private Player player1;
 	private Player player2;
 	private int round = 1;
+	private boolean started = false; // false while the start screen is showing
 	private boolean gameOver = false;
 
 	// The array is paired with a count of how many spots are in use.
@@ -34,12 +35,38 @@ public class AsteroidsGame {
 	public Player getPlayer2() {
 		return player2;
 	}
+	public boolean isStarted() {
+		return started;
+	}
 	public boolean isGameOver() {
 		return gameOver;
 	}
 
+	// leave the start screen and begin level 1
+	public void start() {
+		started = true;
+	}
+
 
 	//draw logic
+
+	// shows both ships where they start, with the directions around them
+	public void drawStartScreen(Graphics g) {
+		drawPlayers(g);
+
+		g.setColor(Color.WHITE);
+		g.drawString("ASTEROIDS REMASTERED", 520, 200);
+		g.drawString("Shoot asteroids to earn points. Big asteroids split into smaller ones after being destroyed.", 340, 250);
+		g.drawString("Getting hit by an asteroid takes away a life. Don't crash into other objects or ships", 340, 270);
+		g.drawString("Player 1: W A S D to move, space to shoot", 340, 310);
+		g.drawString("Player 2: arrow keys to move, L to shoot", 340, 330);
+
+		// label each ship with their names
+		g.drawString("PLAYER 1", player1.x, player1.y + 80);
+		g.drawString("PLAYER 2", player2.x, player2.y + 80);
+
+		g.drawString("Press Enter to start", 530, 580);
+	}
 
 	public void drawPlayers(Graphics g) {
 		player1.draw(g);
@@ -77,6 +104,10 @@ public class AsteroidsGame {
 
 	// runs one frame of the game
 	public void update() {
+		if (!started) {
+			return; // nothing moves on the start screen
+		}
+
 		player1.moveBullets();
 		player2.moveBullets();
 		for (int i = 0; i < asteroidCount; i++) {
@@ -88,18 +119,29 @@ public class AsteroidsGame {
 
 		// start the next round when every asteroid is destroyed
 		if (asteroidCount == 0) {
-			if (round == 4) {
-				gameOver = true; // beat the last round, end game
-			} else {
-				round++;
-				summonAsteroids(3 + round * 2); // summon more asteroids as level increases
-			}
+			nextRound();
 		}
 
 		// the game ends if someone runs out of lives or the ships crash
 		if (player1.getLives() == 0 || player2.getLives() == 0 || player1.isTouching(player2)) {
 			gameOver = true;
 		}
+	}
+
+	// go to the next round, or end the game after the last one
+	private void nextRound() {
+		if (round == 3) {
+			gameOver = true; // beat the last round, end game
+		} else {
+			round++;
+			summonAsteroids(3 + round * 2); // summon more asteroids as level increases
+		}
+	}
+
+	// testing key: clear this round's asteroids and skip ahead
+	public void skipRound() {
+		asteroidCount = 0;
+		nextRound();
 	}
 
 	// A bullet that hits an asteroid splits it and gives the player a point.

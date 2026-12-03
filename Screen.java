@@ -41,6 +41,11 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 		g.setColor(Color.BLACK);
 		g.fillRect(0, 0, 1200, 900);
 
+		if (!game.isStarted()) {
+			game.drawStartScreen(g);
+			return;
+		}
+
 		game.drawText(g);
 		game.drawPlayers(g);
 		game.drawAsteroids(g);
@@ -63,11 +68,26 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 
 
 	public void keyPressed(KeyEvent e) {
+		int key = e.getKeyCode();
+
+		// on the start screen, ENTER begins level 1
+		if (!game.isStarted()) {
+			if (key == 10) { // enter
+				game.start();
+				repaint();
+			}
+			return;
+		}
+
 		if (game.isGameOver()) {
 			return; // no moving or shooting after the game ends
 		}
 
-		int key = e.getKeyCode();
+		// testing key: skip to the next round, then to the end
+		if (key == 57) { // 9
+			game.skipRound();
+		}
+
 		Player player1 = game.getPlayer1();
 		Player player2 = game.getPlayer2();
 
