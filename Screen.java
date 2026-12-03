@@ -88,10 +88,10 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 		if (key == 57) { // 9
 			game.skipRound();
 		}
-
+		//this method should be simplified 
 		Player player1 = game.getPlayer1();
 		Player player2 = game.getPlayer2();
-
+		//WRITE COMMENTS HERE FOR DESCRIBING MOVEMET SINCE DX, DY IS GOOD FOR NOT CREATING MANY METHODS, BUT IT IS NOT DESCRIPTIVE ENOUGH
 		// player 1: W A S D to move, SPACE to shoot
 		if (key == 87) { // W
 			player1.move(0, -5);

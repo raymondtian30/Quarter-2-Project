@@ -31,7 +31,7 @@ public class AsteroidsGame {
 	//getters methods
 	public Player getPlayer1() {
 		return player1;
-	}
+	}//(so we can instantiate the player)
 	public Player getPlayer2() {
 		return player2;
 	}
