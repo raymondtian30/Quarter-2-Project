@@ -26,7 +26,7 @@ public class P1Bullet {
     }
 
 
-    // move the bullet 10 pixels straight up
+    // move the bullet 5 pixels straight up
     public void move() {
         y -= 5;
     }
@@ -38,7 +38,7 @@ public class P1Bullet {
     }
 
 
-    // draw the bullet as a dot
+    // draw the bullets
     public void draw(Graphics g) {
         g.drawImage(laser, x-25, y+5, 20, 20, null);
         g.drawImage(laser, x+5, y+5, 20, 20, null);
