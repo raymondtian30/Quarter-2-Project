@@ -23,6 +23,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 		// call animate() about 60 times a second
 		timer = new Timer(16, this);
 		timer.start();
+		//will be replaced soon
 
 		addKeyListener(this);
 	}

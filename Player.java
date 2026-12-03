@@ -49,7 +49,7 @@ public class Player {
     }
 
     // move every bullet and remove the ones that left the screen
-    // (counts backwards because removing moves the last bullet into the empty spot)
+    
     public void moveBullets() {
         for (int i = bulletCount - 1; i >= 0; i--) {
             bullets[i].move();
@@ -58,6 +58,7 @@ public class Player {
             }
         }
     }
+    //move into shoot
 
     // true if one of this player's bullets is inside the asteroid (that bullet is removed)
     public boolean bulletHit(Asteroid a) {
