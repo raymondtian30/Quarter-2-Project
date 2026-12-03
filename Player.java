@@ -85,7 +85,9 @@ public class Player {
     }
 
     public void loseLife(){
-        if (lives > 0) lives--;
+        if (lives > 0) {
+            lives--;
+        }
     }
 
     // true if this 60x60 ship overlaps the asteroid
