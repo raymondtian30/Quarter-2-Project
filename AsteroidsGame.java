@@ -13,17 +13,19 @@ public class AsteroidsGame {
 	// The asteroids in use are always at the front: index 0 up to count - 1.
 	private Asteroid[] asteroids = new Asteroid[50]; // room for split pieces
 	private int asteroidCount = 0;
+	private String player1ImagePath = "assets/greenspaceship.png";
+	private String player2ImagePath = "assets/redspaceship.png";
 
 
 	public AsteroidsGame() {
-		player1 = new Player(400, 400, 3, "assets/greenspaceship.png", "assets/LaserShot3.png");
-		player2 = new Player(800, 400, 3, "assets/redspaceship.png", "assets/redLaserShot.png");
+		player1 = new Player(400, 400, 3, player1ImagePath, "assets/LaserShot3.png");
+		player2 = new Player(800, 400, 3, player2ImagePath, "assets/redLaserShot.png");
 
 		summonAsteroids(5);
 	}
 
 
-	//getters
+	//getters methods
 	public Player getPlayer1() {
 		return player1;
 	}
@@ -35,7 +37,7 @@ public class AsteroidsGame {
 	}
 
 
-	// ----- drawing -----
+	//draw logic
 
 	public void drawPlayers(Graphics g) {
 		player1.draw(g);
