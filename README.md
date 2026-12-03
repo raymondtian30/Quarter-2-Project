@@ -11,11 +11,13 @@ Enjoy!
 
 ## How to Run
 
+Run from the `Quarter-2-project` folder (the images in `assets/` won't load from anywhere else):
 
 ```
-javac -d bin *.java
-java -cp bin Runner
+javac multiplayer-asteroids/src/*.java
+java -cp multiplayer-asteroids/src Runner
 ```
 
+Or press Run in VS Code and pick "Run Asteroids".
 
 Player 1: W/A/S/D to move, Space to shoot. Player 2: arrow keys to move, L to shoot.
