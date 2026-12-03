@@ -8,12 +8,12 @@ import javax.imageio.ImageIO;
 public class Asteroid {
 
     //Instance Variables
-    private double x, y;    // double so the 45 degree angles stay accurate
-    private double dx, dy;  // how far it moves each frame
+    private double x, y;    
+    private double dx, dy;  // how far it moves each frame(change in y, change in x)
     private BufferedImage asteroid;
     private int size; // 3 = large, 2 = medium, 1 = small
 
-    // Constructor: position, size, and the direction it moves
+    // Constructor for asteroids that tracks coordinantes, size of ast, and its speed in vertical and horizontal
     public Asteroid(double x, double y, int size, double dx, double dy) {
         this.x = x;
         this.y = y;
@@ -29,12 +29,22 @@ public class Asteroid {
     }
 
     public void moveAsteroid() {
+        //moving as to boundaries and player speed that was set in the constructor
         x += dx;
         y += dy;
-        if (x > 1200) x = -getWidth();
-        if (x < -getWidth()) x = 1200;
-        if (y > 900) y = -getWidth();
-        if (y < -getWidth()) y = 900;
+        if (x > 1200){
+            x = -getWidth();
+        } 
+        if (x < -getWidth()){
+            x = 1200;
+        } 
+        if (y > 900){
+            y = -getWidth();
+        } 
+        if (y < -getWidth()) {
+            y = 900;
+        }
+            
 
     }
 
@@ -45,19 +55,27 @@ public class Asteroid {
             return new Asteroid[0];
         }
 
-        // the direction and speed this asteroid is moving
+        /* 
+        basically, we create a vector movement that tracks the movement of the asteroid after it is shot
+        atan2 is arctan, but automatically figures out quandrant so no need to account for that
+        speed is basically how you would calc magnitude of a normal vector
+        */ 
+
         double angle = Math.atan2(dy,dx);
         double speed = Math.sqrt(dx * dx + dy * dy); 
 
 
-        // turn 45 degrees each way
+        // turn 45 degrees each way (reference angle is the angle calculated above)
         double leftAngle = angle + Math.toRadians(45);
         double rightAngle = angle - Math.toRadians(45);
-        //vector drawn from both of these angles resemble a V shape. 
+        //vector drawn from both of these angles resemble a V shape. (from the original angle)
 
         Asteroid[] pieces = new Asteroid[2];
         pieces[0] = new Asteroid(x, y, size - 1, speed * Math.cos(leftAngle), speed * Math.sin(leftAngle));
         pieces[1] = new Asteroid(x, y, size - 1, speed * Math.cos(rightAngle), speed * Math.sin(rightAngle));
+        //speed * cos and speed * sin basically allow us to turn the speed and angle into vector components for velocity(x is horizontal, y is vertical)
+        //cos and sin dictate angular movement, while the speed dictates how far it goes per unit of time
+
         return pieces;
     }
 
