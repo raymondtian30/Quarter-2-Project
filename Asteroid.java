@@ -70,6 +70,7 @@ public class Asteroid {
         
         double leftAngle = angle + Math.toRadians(angleShift);
         double rightAngle = angle - Math.toRadians(angleShift);
+        //generates a random angle between 45 to 60 (different split angles. though same reference angle)
         
         //vector drawn from both of these angles resemble a V shape. (from the original angle)
 

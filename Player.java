@@ -13,7 +13,7 @@ public class Player {
     private BufferedImage laser;
 
     // Each player keeps their own bullets.
-    // The bullets in use are always at the front: index 0 up to bulletCount - 1.
+    // The bullets in use are always at the front. it is index 0 to size-1
     private Bullet[] bullets = new Bullet[20];
     private int bulletCount = 0;
 
@@ -42,7 +42,7 @@ public class Player {
 
     // shoot a bullet from the center of the ship (if there is room for one)
     public void shoot() {
-        if (bulletCount < bullets.length) {
+        if (bulletCount < bullets.length) {//control to make sure there are no infitine bullets (limited)
             bullets[bulletCount] = new Bullet(x + 30, y + 30, laser);
             bulletCount++;
         }
@@ -85,9 +85,7 @@ public class Player {
     }
 
     public void loseLife(){
-        if (lives > 0) {
-            lives--;
-        }
+        if (lives > 0) lives--;
     }
 
     // true if this 60x60 ship overlaps the asteroid
