@@ -1,18 +1,16 @@
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.JPanel;
-import javax.swing.Timer;
 
 
-public class Screen extends JPanel implements KeyListener, ActionListener {
+
+public class Screen extends JPanel implements KeyListener {
 
 	private AsteroidsGame game;
-	private Timer timer;
+
 	private boolean[] keyStates; // true while a key is held down, indexed by key code
 
 	// frames left before each player can shoot again (0 = ready)
@@ -28,8 +26,7 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 		keyStates = new boolean[256];
 
 		// call animate() about 60 times a second
-		timer = new Timer(16, this);
-		timer.start();
+		
 		//will be replaced soon
 
 		addKeyListener(this);
@@ -66,16 +63,22 @@ public class Screen extends JPanel implements KeyListener, ActionListener {
 			handleMultipleKeys();
 		}
 		game.update();
-		if (game.isGameOver()) {
-			timer.stop();
-		}
+		
 		repaint();
 	}
 
-	// called by the timer
-	public void actionPerformed(ActionEvent e) {
-		animate();
-	}
+	// game loop: calls animate() about 60 times a second until the game ends
+public void runGameLoop() {
+    StopWatch frameClock = new StopWatch();
+    frameClock.start();
+    while (!game.isGameOver()) {
+        if (frameClock.hasTimePassed(0.016)) {
+            frameClock.start(); // restart the clock for the next frame
+            animate();
+        }
+    }
+}
+
 
 
 	// When a key is pressed, mark it as held down.
