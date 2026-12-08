@@ -71,8 +71,8 @@ public class Screen extends JPanel implements KeyListener {
 public void runGameLoop() {
     StopWatch frameClock = new StopWatch();
     frameClock.start();
-    while (!game.isGameOver()) {
-        if (frameClock.hasTimePassed(0.016)) {
+    while (true) {
+        if (frameClock.hasTimePassed(0.016) && !game.isGameOver()) {
             frameClock.start(); // restart the clock for the next frame
             animate();
         }
@@ -112,7 +112,6 @@ public void runGameLoop() {
 			game.start();
 			player1ShootCooldown = 0;
 			player2ShootCooldown = 0;
-			timer.start();
 			repaint();
 			return;
 		}
