@@ -155,9 +155,9 @@ public class AsteroidsGame {
 	}
 
 	// testing key: clear this round's asteroids and skip ahead
+	// update() sees no asteroids left and calls nextRound() itself
 	public void skipRound() {
 		asteroidCount = 0;
-		nextRound();
 	}
 
 	// A bullet that hits an asteroid splits it and gives the player a point.

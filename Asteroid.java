@@ -108,5 +108,4 @@ public class Asteroid {
         boolean overlapY = by < y + getWidth() && y < by + h;
         return overlapX && overlapY;
     }
-
 }
