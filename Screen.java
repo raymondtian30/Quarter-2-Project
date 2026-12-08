@@ -107,6 +107,16 @@ public void runGameLoop() {
 			return;
 		}
 
+		if (key == 82) {
+			game = new AsteroidsGame();
+			game.start();
+			player1ShootCooldown = 0;
+			player2ShootCooldown = 0;
+			timer.start();
+			repaint();
+			return;
+		}
+
 		if (game.isGameOver()) {
 			return; // no moving or shooting after the game ends
 		}

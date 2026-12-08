@@ -9,6 +9,7 @@ public class AsteroidsGame {
 	private int round = 1;
 	private boolean started = false; // false while the start screen is showing
 	private boolean gameOver = false;
+	private int loser = 0;
 
 	// The array is paired with a count of how many spots are in use.
 	// The asteroids in use are always at the front: index 0 up to count - 1.
@@ -66,6 +67,7 @@ public class AsteroidsGame {
 		g.drawString("PLAYER 2", player2.x, player2.y + 80);
 
 		g.drawString("Press Enter to start", 530, 580);
+		g.drawString("Press R at any time to restart", 500, 600);
 	}
 
 	public void drawPlayers(Graphics g) {
@@ -95,7 +97,14 @@ public class AsteroidsGame {
 			if (player2.getScore() > player1.getScore()) {
 				winner = "PLAYER TWO WINS";
 			}
+			if (loser == 1) {
+				winner = "PLAYER TWO WINS";
+			}
+			if (loser == 2) {
+				winner = "PLAYER ONE WINS";
+			}
 			g.drawString("GAME OVER  " + winner, 520, 450);
+			g.drawString("Press R to restart", 535, 480);
 		}
 	}
 
@@ -120,6 +129,13 @@ public class AsteroidsGame {
 		// start the next round when every asteroid is destroyed
 		if (asteroidCount == 0) {
 			nextRound();
+		}
+
+		if (player1.getLives() == 0 && player2.getLives() > 0) {
+			loser = 1;
+		}
+		if (player2.getLives() == 0 && player1.getLives() > 0) {
+			loser = 2;
 		}
 
 		// the game ends if someone runs out of lives or the ships crash
