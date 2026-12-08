@@ -63,7 +63,7 @@ public class Player {
     // true if one of this player's bullets is inside the asteroid (that bullet is removed)
     public boolean bulletHit(Asteroid a) {
         for (int b = 0; b < bulletCount; b++) {
-            if (a.contains(bullets[b].getX(), bullets[b].getY())) {
+            if (bullets[b].hits(a)) {
                 removeBullet(b);
                 return true;
             }

@@ -18,9 +18,9 @@ public class Bullet {
     }
 
 
-    // move the bullet 10 pixels straight up
+    // move the bullet 18 pixels straight up
     public void move() {
-        y -= 10;
+        y -= 18;
     }
 
 
@@ -35,6 +35,12 @@ public class Bullet {
         g.drawImage(laser, x-25, y+5, 20, 20, null);
         g.drawImage(laser, x+5, y+5, 20, 20, null);
     }
+    // true if either of the two lasers overlaps the asteroid
+    // (uses the same boxes that draw() uses, so what you see is what hits)
+    public boolean hits(Asteroid a) {
+        return a.overlaps(x - 25, y + 5, 20, 20) || a.overlaps(x + 5, y + 5, 20, 20);
+    }
+
     //getters
     public int getX() {
         return x;

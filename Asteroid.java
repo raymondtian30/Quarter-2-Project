@@ -102,14 +102,11 @@ public class Asteroid {
     public void draw(Graphics g) {
         g.drawImage(asteroid, (int) x, (int) y, size * 30, size * 30, null);
     }
-    //returns true if a point is inside the asteroid
-    public boolean contains(int px, int py) {
-        //player x and player y
-        boolean  insideX = (px >= x) && (px <= x + getWidth());
-        boolean  insideY = (py >= y) && (py <= y + getWidth());
-    
-    return insideX & insideY;
-}
-
+    // true if a box (top-left at bx, by, size w x h) overlaps the asteroid
+    public boolean overlaps(int bx, int by, int w, int h) {
+        boolean overlapX = bx < x + getWidth() && x < bx + w;
+        boolean overlapY = by < y + getWidth() && y < by + h;
+        return overlapX && overlapY;
+    }
 
 }
