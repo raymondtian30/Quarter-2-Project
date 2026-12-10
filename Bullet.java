@@ -9,7 +9,6 @@ public class Bullet {
     private int x, y;
     private BufferedImage laser;
 
-
     // constructor: starts at (x, y) and is drawn with the shooter's laser image
     public Bullet(int x, int y, BufferedImage laser) {
         this.x = x;
@@ -45,6 +44,7 @@ public class Bullet {
     public int getX() {
         return x;
     }
+
     public int getY() {
         return y;
     }

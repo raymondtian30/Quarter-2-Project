@@ -105,7 +105,6 @@ public class Player {
         return overlapX && overlapY;
     }
 
-
     //prediction checks to see if the ship will move into a wall before actually moving it
     public void move(int dx, int dy) {
         int predictionX = x + dx;

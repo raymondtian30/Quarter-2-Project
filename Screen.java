@@ -5,7 +5,6 @@ import java.awt.event.KeyListener;
 import javax.swing.JPanel;
 
 
-// Quarter 2 Project Screen
 public class Screen extends JPanel implements KeyListener {
 
 	// instance variable
@@ -18,7 +17,6 @@ public class Screen extends JPanel implements KeyListener {
 
 		// instantiate the game object
 		game = new Game();
-
 		// add Key listener
 		addKeyListener(this);
 	}
@@ -36,6 +34,7 @@ public class Screen extends JPanel implements KeyListener {
 		// draw the game
 		game.drawGame(g);
 	}
+
 
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
