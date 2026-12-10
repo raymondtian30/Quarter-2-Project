@@ -70,12 +70,15 @@ public class Screen extends JPanel implements KeyListener {
 		repaint();
 	}
 
-	// game loop: calls animate() about 60 times a second until the game ends
+	// game loop: calls animate() about 60 times a second until the game ends. 
+	//check if specific amount is correct
+	//allows us to track time using our custom stopwatch class
 public void runGameLoop() {
     StopWatch frameClock = new StopWatch();
     frameClock.start();
     while (true) {
-        if (frameClock.hasTimePassed(0.016) && !game.isGameOver()) {
+		double seconds = 0.016; //neeed to confirm this is correct
+        if (frameClock.hasTimePassed(seconds) && !game.isGameOver()) {
             frameClock.start(); // restart the clock for the next frame
             animate();
         }
@@ -85,11 +88,12 @@ public void runGameLoop() {
 
 
 	// when a key is pressed its state as pressed is contained by a boolean
+	//allows for multiplayer keylistening
 	
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
 
-		// make sure the key code is within the array indices, just in case
+		// make sure the key code is within the array
 		if (key < 0 || key >= keyStates.length) {
 			return;
 		}
@@ -110,6 +114,7 @@ public void runGameLoop() {
 		}
 
 		if (key == 82) {
+			//when pressing r, (restart) - new game, start it, set cooldowns back to zero
 			game = new AsteroidsGame();
 			game.start();
 			player1ShootCooldown = 0;
@@ -163,8 +168,7 @@ public void runGameLoop() {
 		if (keyStates[68]) { // D: right
 			player1.move(5, 0);
 		}
-
-		// player 2: arrow keys to move
+	// player 2: arrow keys to move
 		if (keyStates[38]) { // up arrow
 			player2.move(0, -5);
 		}
@@ -191,7 +195,7 @@ public void runGameLoop() {
 			player1.shoot();
 			player1ShootCooldown = SHOOT_DELAY;
 		}
-		if (keyStates[76] && player2ShootCooldown == 0) { // L
+		if (keyStates[76] && player2ShootCooldown == 0) { // l
 			player2.shoot();
 			player2ShootCooldown = SHOOT_DELAY;
 		}
