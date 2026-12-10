@@ -7,13 +7,13 @@ import javax.imageio.ImageIO;
 
 public class Asteroid {
 
-    //Instance Variables
+    //instance Variables
     private double x, y;    
     private double dx, dy;  // how far it moves each frame(change in y, change in x)
     private BufferedImage asteroid;
     private int size; // 3 = large, 2 = medium, 1 = small
 
-    // Constructor for asteroids that tracks coordinantes, size of ast, and its speed in vertical and horizontal
+    // constructor for asteroids that tracks coordinantes, size of ast, and its speed in vertical and horizontal
     public Asteroid(double x, double y, int size, double dx, double dy) {
         this.x = x;
         this.y = y;

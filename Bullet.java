@@ -5,12 +5,12 @@ import java.awt.image.BufferedImage;
 public class Bullet {
 
 
-    //Instance Variables
+    //instance Variables
     private int x, y;
     private BufferedImage laser;
 
 
-    // Constructor: starts at (x, y) and is drawn with the shooter's laser image
+    // constructor: starts at (x, y) and is drawn with the shooter's laser image
     public Bullet(int x, int y, BufferedImage laser) {
         this.x = x;
         this.y = y;
