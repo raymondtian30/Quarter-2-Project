@@ -70,13 +70,13 @@ public class Screen extends JPanel implements KeyListener {
 		repaint();
 	}
 
-	// game loop: calls animate() about 60 times a second until the game ends. 
+	// game loop calls animate about 60 times a second until the game ends. 
 	//check if specific amount is correct
 	//allows us to track time using our custom stopwatch class
 public void runGameLoop() {
     StopWatch frameClock = new StopWatch();
     frameClock.start();
-    while (true) {
+    while (true) {//change this into a for loop for easier readability
 		double seconds = 0.016; //neeed to confirm this is correct
         if (frameClock.hasTimePassed(seconds) && !game.isGameOver()) {
             frameClock.start(); // restart the clock for the next frame
