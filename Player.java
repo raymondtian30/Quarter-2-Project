@@ -91,14 +91,14 @@ public class Player {
         if (lives > 0) lives--;
     }
 
-    // true if this 60x60 ship overlaps the asteroid
+    // true if this ship overlaps with any asteroid
     public boolean isTouching(Asteroid a){
         boolean overlapX = x < a.getX() + a.getWidth() && a.getX() < x + 60;
         boolean overlapY = y < a.getY() + a.getWidth() && a.getY() < y + 60;
         return overlapX && overlapY;
     }
 
-    // true if this ship overlaps the other 60x60 ship
+    // true if this ship overlaps the other  ship
     public boolean isTouching(Player other){
         boolean overlapX = x < other.x + 60 && other.x < x + 60;
         boolean overlapY = y < other.y + 60 && other.y < y + 60;

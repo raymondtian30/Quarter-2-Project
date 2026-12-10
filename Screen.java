@@ -13,7 +13,7 @@ public class Screen extends JPanel implements KeyListener {
 
 	private boolean[] keyStates; // true while a key is held down, indexed by key code
 
-	// frames left before each player can shoot again (0 = ready)
+	// frames left before each player can shoot again 
 	private int player1ShootCooldown = 0;
 	private int player2ShootCooldown = 0;
 	private int SHOOT_DELAY = 10; // about 6 shots per second
