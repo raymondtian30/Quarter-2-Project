@@ -2,7 +2,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 
-public class AsteroidsGame {
+public class Game {
 
 	private Player player1;
 	private Player player2;
@@ -19,9 +19,14 @@ public class AsteroidsGame {
 
 	private boolean[] keyStates = new boolean[256]; // true while a key is held down, indexed by key code
 
+	// frames left before each player can shoot again
+	private int player1ShootCooldown = 0;
+	private int player2ShootCooldown = 0;
+	private int SHOOT_DELAY = 16; // update() runs about 100 times a second, so about 6 shots per second
 
 
-	public AsteroidsGame() {
+
+	public Game() {
 		player1 = new Player(400, 400, 3, player1ImagePath, shootImage1);
 		player2 = new Player(800, 400, 3, player2ImagePath, shootImage2 );
 
@@ -164,7 +169,7 @@ public class AsteroidsGame {
 			return;
 		}
 
-		// ignore repeats while the key is held, so each press shoots once
+		// ignore repeats while the key is held down
 		if (keyStates[key]) {
 			return;
 		}
@@ -180,13 +185,6 @@ public class AsteroidsGame {
 
 		if (gameOver) {
 			return; // no moving or shooting after the game ends
-		}
-
-		if (key == 32) { // space: player 1 shoots
-			player1.shoot();
-		}
-		if (key == 76) { // l: player 2 shoots
-			player2.shoot();
 		}
 
 		//testing key - skips round to the end when pressed
@@ -233,6 +231,26 @@ public class AsteroidsGame {
 		}
 	}
 
+	//this is called every frame, holding space or L keeps shooting, with a delay between shots
+	private void shootPlayers() {
+		//shooting cooldown tracking
+		if (player1ShootCooldown > 0) {
+			player1ShootCooldown--;
+		}
+		if (player2ShootCooldown > 0) {
+			player2ShootCooldown--;
+		}
+
+		if (keyStates[32] && player1ShootCooldown == 0) { // space: player 1 shoots
+			player1.shoot();
+			player1ShootCooldown = SHOOT_DELAY;
+		}
+		if (keyStates[76] && player2ShootCooldown == 0) { // l: player 2 shoots
+			player2.shoot();
+			player2ShootCooldown = SHOOT_DELAY;
+		}
+	}
+
 
 	// game logic
 
@@ -243,6 +261,7 @@ public class AsteroidsGame {
 		}
 
 		movePlayers();
+		shootPlayers();
 		player1.moveBullets();
 		player2.moveBullets();
 		for (int i = 0; i < asteroidCount; i++) {

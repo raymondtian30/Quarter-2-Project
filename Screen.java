@@ -9,7 +9,7 @@ import javax.swing.JPanel;
 public class Screen extends JPanel implements KeyListener {
 
 	// instance variable
-	private AsteroidsGame game;
+	private Game game;
 
 
 	public Screen() {
@@ -17,7 +17,7 @@ public class Screen extends JPanel implements KeyListener {
 		setLayout(null);
 
 		// instantiate the game object
-		game = new AsteroidsGame();
+		game = new Game();
 
 		// add Key listener
 		addKeyListener(this);
@@ -42,7 +42,7 @@ public class Screen extends JPanel implements KeyListener {
 
 		//when pressing r (restart) after the game has started, make a new game and start it
 		if (key == 82 && game.isStarted()) {
-			game = new AsteroidsGame();
+			game = new Game();
 			game.start();
 			return;
 		}
