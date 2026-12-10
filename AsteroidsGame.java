@@ -16,7 +16,9 @@ public class AsteroidsGame {
 	private String player1ImagePath = "assets/greenspaceship.png";
 	private String player2ImagePath = "assets/redspaceship.png";
 	private String shootImage1 = "assets/LaserShot3.png", shootImage2 = "assets/redLaserShot.png";
-	
+
+	private boolean[] keyStates = new boolean[256]; // true while a key is held down, indexed by key code
+
 
 
 	public AsteroidsGame() {
@@ -48,6 +50,27 @@ public class AsteroidsGame {
 
 
 	//draw logic
+
+	// draws whichever screen the game is on
+	public void drawGame(Graphics g) {
+		// background
+		g.setColor(Color.BLACK);
+		g.fillRect(0, 0, 1200, 900);
+
+		if (!started) {
+			drawStartScreen(g);
+			return;
+		}
+
+		if (gameOver) {
+			drawEndScreen(g);
+			return;
+		}
+
+		drawText(g);
+		drawPlayers(g);
+		drawAsteroids(g);
+	}
 
 	// shows both ships where they start, with the directions around them
 	public void drawStartScreen(Graphics g) {
@@ -131,14 +154,95 @@ public class AsteroidsGame {
 	}
 
 
+	// key handling
+
+	// when a key is pressed its state as pressed is contained by a boolean
+	//allows for multiplayer keylistening
+	public void keyPressed(int key) {
+		// make sure the key code is within the array
+		if (key < 0 || key >= keyStates.length) {
+			return;
+		}
+
+		// ignore repeats while the key is held, so each press shoots once
+		if (keyStates[key]) {
+			return;
+		}
+		keyStates[key] = true;
+
+		// on the start screen, enter begins level 1
+		if (!started) {
+			if (key == 10) { // enter
+				start();
+			}
+			return;
+		}
+
+		if (gameOver) {
+			return; // no moving or shooting after the game ends
+		}
+
+		if (key == 32) { // space: player 1 shoots
+			player1.shoot();
+		}
+		if (key == 76) { // l: player 2 shoots
+			player2.shoot();
+		}
+
+		//testing key - skips round to the end when pressed
+		if (key == 57) { // 9
+			skipRound();
+		}
+	}
+
+	// when a key is released, mark it as no longer held down
+	public void keyReleased(int key) {
+		if (key >= 0 && key < keyStates.length) {
+			keyStates[key] = false;
+		}
+	}
+
+	//this is called every frame, moves the players for every key held down
+	// negative dx = left, positive dx = right, negative dy = up, positive dy = down
+	private void movePlayers() {
+		// player 1: W A S D to move
+		if (keyStates[87]) { // W: up
+			player1.move(0, -5);
+		}
+		if (keyStates[83]) { // S: down
+			player1.move(0, 5);
+		}
+		if (keyStates[65]) { // A: left
+			player1.move(-5, 0);
+		}
+		if (keyStates[68]) { // D: right
+			player1.move(5, 0);
+		}
+		// player 2: arrow keys to move
+		if (keyStates[38]) { // up arrow
+			player2.move(0, -5);
+		}
+		if (keyStates[40]) { // down arrow
+			player2.move(0, 5);
+		}
+		if (keyStates[37]) { // left arrow
+			player2.move(-5, 0);
+		}
+		if (keyStates[39]) { // right arrow
+			player2.move(5, 0);
+		}
+	}
+
+
 	// game logic
 
 	// runs one frame of the game
 	public void update() {
-		if (!started) {
-			return; // nothing moves on the start screen
+		if (!started || gameOver) {
+			return; // nothing moves on the start screen or after the game ends
 		}
 
+		movePlayers();
 		player1.moveBullets();
 		player2.moveBullets();
 		for (int i = 0; i < asteroidCount; i++) {

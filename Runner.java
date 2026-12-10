@@ -13,7 +13,7 @@ public class Runner {
 		frame.add(panel);
 		frame.pack();
 		frame.setVisible(true);
-		panel.runGameLoop();
+		panel.animate();
 		
     }
 }
