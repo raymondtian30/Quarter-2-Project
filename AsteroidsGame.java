@@ -11,8 +11,6 @@ public class AsteroidsGame {
 	private boolean gameOver = false;
 	private int loser = 0;
 
-	// The array is paired with a count of how many spots are in use.
-	// The asteroids in use are always at the front: index 0 up to count - 1.
 	private Asteroid[] asteroids = new Asteroid[50]; //50 to account for asteroid splitting
 	private int asteroidCount = 0;
 	private String player1ImagePath = "assets/greenspaceship.png";
@@ -32,7 +30,7 @@ public class AsteroidsGame {
 	//getters methods
 	public Player getPlayer1() {
 		return player1;
-	}//(so we can instantiate the player)
+	}//(so we can instantiate the players)
 	public Player getPlayer2() {
 		return player2;
 	}
@@ -88,24 +86,48 @@ public class AsteroidsGame {
 		g.drawString("LIVES: " + player1.getLives(), 100, 70);
 		g.drawString("LIVES: " + player2.getLives(), 900, 70);
 		g.drawString("ROUND " + round, 570, 50);
+	}
 
-		if (gameOver) {
-			String winner = "TIE";
-			if (player1.getScore() > player2.getScore()) {
-				winner = "PLAYER ONE WINS";
-			}
-			if (player2.getScore() > player1.getScore()) {
-				winner = "PLAYER TWO WINS";
-			}
-			if (loser == 1) {
-				winner = "PLAYER TWO WINS";
-			}
-			if (loser == 2) {
-				winner = "PLAYER ONE WINS";
-			}
-			g.drawString("GAME OVER  " + winner, 520, 450);
-			g.drawString("Press R to restart", 535, 480);
+	// end screen: shows the winner and each player's stats
+	public void drawEndScreen(Graphics g) {
+		String winner = "TIE";
+		if (player1.getScore() > player2.getScore()) {
+			winner = "PLAYER ONE WINS";
 		}
+		if (player2.getScore() > player1.getScore()) {
+			winner = "PLAYER TWO WINS";
+		}
+		if (loser == 1) {
+			winner = "PLAYER TWO WINS";
+		}
+		if (loser == 2) {
+			winner = "PLAYER ONE WINS";
+		}
+
+		g.setColor(Color.WHITE);
+		g.drawString("GAME OVER", 560, 200);
+		g.drawString(winner, 545, 230);
+		g.drawString("Round reached: " + round, 545, 270);
+
+		drawStats(g, "PLAYER ONE", player1, 350);
+		drawStats(g, "PLAYER TWO", player2, 750);
+
+		g.drawString("Press R to restart", 540, 600);
+	}
+
+	// draws one player's stats in a column starting at x
+	private void drawStats(Graphics g, String name, Player p, int x) {
+		int accuracy = 0;
+		if (p.shotsFired > 0) {
+			accuracy = p.getScore() * 100 / p.shotsFired;
+		}
+
+		g.drawString(name, x, 340);
+		g.drawString("Score: " + p.getScore(), x, 370);
+		g.drawString("Lives left: " + p.getLives(), x, 390);
+		g.drawString("Shots fired: " + p.shotsFired, x, 410);
+		g.drawString("Asteroids hit: " + p.getScore(), x, 430);
+		g.drawString("Accuracy: " + accuracy + "%", x, 450);
 	}
 
 

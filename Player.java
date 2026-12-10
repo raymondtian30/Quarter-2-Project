@@ -8,6 +8,7 @@ import javax.imageio.ImageIO;
 public class Player {
 
     public int x, y, lives, score;
+    public int shotsFired = 0; // for the end screen stats
 
     private BufferedImage ship;
     private BufferedImage laser;
@@ -45,6 +46,7 @@ public class Player {
         if (bulletCount < bullets.length) {//control to make sure there are no infitine bullets (limited)
             bullets[bulletCount] = new Bullet(x + 30, y + 30, laser);
             bulletCount++;
+            shotsFired++;
         }
     }
 

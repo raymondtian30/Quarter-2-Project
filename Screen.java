@@ -16,7 +16,7 @@ public class Screen extends JPanel implements KeyListener {
 	// frames left before each player can shoot again (0 = ready)
 	private int player1ShootCooldown = 0;
 	private int player2ShootCooldown = 0;
-	private static final int SHOOT_DELAY = 10; // about 6 shots per second at 60 fps
+	private int SHOOT_DELAY = 10; // about 6 shots per second
 
 
 	public Screen() {
@@ -25,9 +25,7 @@ public class Screen extends JPanel implements KeyListener {
 		game = new AsteroidsGame();
 		keyStates = new boolean[256];
 
-		// call animate() about 60 times a second
 		
-		//will be replaced soon
 
 		addKeyListener(this);
 	}
@@ -48,6 +46,11 @@ public class Screen extends JPanel implements KeyListener {
 
 		if (!game.isStarted()) {
 			game.drawStartScreen(g);
+			return;
+		}
+
+		if (game.isGameOver()) {
+			game.drawEndScreen(g);
 			return;
 		}
 
@@ -81,9 +84,8 @@ public void runGameLoop() {
 
 
 
-	// When a key is pressed, mark it as held down.
-	// Movement happens every frame in handleMultipleKeys(), so both players can move at once.
-	// One-time actions (start, skip round) are handled here so they fire once per press.
+	// When a key is pressed its state as pressed is contained by a boolean
+	
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
 
