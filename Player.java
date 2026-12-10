@@ -13,8 +13,8 @@ public class Player {
     private BufferedImage ship;
     private BufferedImage laser;
 
-    // Each player keeps their own bullets.
-    // The bullets in use are always at the front. it is index 0 to size-1
+    // each player keeps their own bullets.
+    // the bullets in use are always at the front. it is index 0 to size-1
     private Bullet[] bullets = new Bullet[20];
     private int bulletCount = 0;
 

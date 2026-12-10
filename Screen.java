@@ -84,7 +84,7 @@ public void runGameLoop() {
 
 
 
-	// When a key is pressed its state as pressed is contained by a boolean
+	// when a key is pressed its state as pressed is contained by a boolean
 	
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
@@ -131,7 +131,7 @@ public void runGameLoop() {
 	}
 
 
-	// When a key is released, mark it as no longer held down
+	// when a key is released, mark it as no longer held down
 	public void keyReleased(KeyEvent e) {
 		int key = e.getKeyCode();
 		if (key >= 0 && key < keyStates.length) {

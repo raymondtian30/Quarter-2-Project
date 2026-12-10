@@ -182,10 +182,10 @@ public class AsteroidsGame {
 		asteroidCount = 0;
 	}
 
-	// A bullet that hits an asteroid splits it and gives the player a point.
-	// An asteroid that hits the ship takes a life and is destroyed
+	// a bullet that hits an asteroid splits it and gives the player a point.
+	// an asteroid that hits the ship takes a life and is destroyed
 	// (not split, or the pieces would hit the ship again right away).
-	// Counts backwards because removing moves the last asteroid into the empty spot.
+	// counts backwards because removing moves the last asteroid into the empty spot.
 	private void checkHits(Player p) {
 		for (int i = asteroidCount - 1; i >= 0; i--) {
 			if (p.bulletHit(asteroids[i])) {
