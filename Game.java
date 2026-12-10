@@ -3,7 +3,7 @@ import java.awt.Graphics;
 
 
 public class Game {
-
+	
 	private Player player1;
 	private Player player2;
 	private int round = 1;
