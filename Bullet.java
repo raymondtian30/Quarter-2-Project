@@ -20,7 +20,7 @@ public class Bullet {
 
     // move the bullet 10 pixels straight up
     public void move() {
-        y -= 10;
+        y -= 15;
     }
 
 

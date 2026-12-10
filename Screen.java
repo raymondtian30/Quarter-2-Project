@@ -122,7 +122,7 @@ public void runGameLoop() {
 			return; // no moving or shooting after the game ends
 		}
 
-		// testing key: skip to the next round, then to the end
+		//testing key - skips round to the end when pressed
 		if (key == 57) { // 9
 			game.skipRound();
 		}
@@ -144,9 +144,8 @@ public void runGameLoop() {
 	public void keyTyped(KeyEvent e) {}
 
 
-	// Called every frame: moves each player based on which keys are currently held.
-	// move(dx, dy) shifts the ship by dx pixels horizontally and dy pixels vertically
-	// (negative dx = left, positive dx = right, negative dy = up, positive dy = down).
+	//this is called every frame, tracks keystates in the boolean array
+	// negative dx = left, positive dx = right, negative dy = up, positive dy = down
 	private void handleMultipleKeys() {
 		Player player1 = game.getPlayer1();
 		Player player2 = game.getPlayer2();
@@ -179,7 +178,7 @@ public void runGameLoop() {
 			player2.move(5, 0);
 		}
 
-		// count down each player's shooting cooldown
+		//shooting cooldown trcking
 		if (player1ShootCooldown > 0) {
 			player1ShootCooldown--;
 		}
@@ -187,7 +186,7 @@ public void runGameLoop() {
 			player2ShootCooldown--;
 		}
 
-		// hold SPACE (player 1) or L (player 2) to keep shooting, once every SHOOT_DELAY frames
+		//hold space allows shooting
 		if (keyStates[32] && player1ShootCooldown == 0) { // space
 			player1.shoot();
 			player1ShootCooldown = SHOOT_DELAY;
