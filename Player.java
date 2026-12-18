@@ -34,7 +34,7 @@ public class Player {
 
     // draw the ship and its bullets
     public void draw(Graphics g) {
-        g.drawImage(ship, x, y, 60, 60, null); // null because image is already loaded, won't comile without it
+        g.drawImage(ship, x, y, 60, 60, null); // null because image is already loaded, won't compile without it
         for (int i = 0; i < bulletCount; i++) {
             bullets[i].draw(g);
         }

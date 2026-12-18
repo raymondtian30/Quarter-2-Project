@@ -388,7 +388,7 @@ public class Game {
 		for (int i = 0; i < count; i++) {
 			int x = (int) (Math.random() * 1200);
 			int y = (int) (Math.random() * 900);
-			double dx = (Math.random() * 4 - 2) * round; // faster each round(multipier increases)
+			double dx = (Math.random() * 4 - 2) * round; // faster each round(multiplier increases)
 			double dy = (Math.random() * 4 - 2) * round;
 			Asteroid addAst = new Asteroid(x, y, 3, dx, dy);
 			addAsteroid(addAst);
