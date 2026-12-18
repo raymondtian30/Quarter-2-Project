@@ -74,9 +74,10 @@ public class Asteroid {
         
         //vector drawn from both of these angles resemble a V shape. (from the original angle)
 
+        double inset = (getWidth() - (size - 1) * 30) / 2.0;
         Asteroid[] pieces = new Asteroid[2];
-        pieces[0] = new Asteroid(x, y, size - 1, speed * Math.cos(leftAngle), speed * Math.sin(leftAngle));
-        pieces[1] = new Asteroid(x, y, size - 1, speed * Math.cos(rightAngle), speed * Math.sin(rightAngle));
+        pieces[0] = new Asteroid(x + inset, y + inset, size - 1, speed * Math.cos(leftAngle), speed * Math.sin(leftAngle));
+        pieces[1] = new Asteroid(x + inset, y + inset, size - 1, speed * Math.cos(rightAngle), speed * Math.sin(rightAngle));
         //speed * cos and speed * sin basically allow us to turn the speed and angle into vector components for velocity(x is horizontal, y is vertical)
         //cos and sin dictate angular movement, while the speed dictates how far it goes per unit of time
 
