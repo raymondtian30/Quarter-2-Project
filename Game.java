@@ -87,7 +87,8 @@ public class Game {
 		g.drawString("Asteroids Remastered", 520, 200);
 		g.drawString("Shoot asteroids to earn points. Big asteroids split into smaller ones after being destroyed.", 340, 250);
 		g.drawString("Getting hit by an asteroid takes away a life. Don't crash into other objects or ships", 340, 270);
-		g.drawString("Win a round by scoring more points, or if the other player loses all their lives. First to win 2 rounds wins.", 340, 290);
+		g.drawString("Win a round by scoring more points, or if the other player loses all their lives. ", 340, 290);
+		g.drawString("Play up to 3 rounds. Two round wins end the match early. Equal round wins at the end mean a tie.", 340, 310);
 		g.drawString("Player 1: W A S D to move, space to shoot", 340, 330);
 		g.drawString("Player 2: arrow keys to move, L to shoot", 340, 350);
 
