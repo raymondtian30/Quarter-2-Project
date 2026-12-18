@@ -118,13 +118,7 @@ public class Player {
 
     //prediction checks to see if the ship will move into a wall before actually moving it
     public void move(int dx, int dy) {
-        int predictionX = x + dx;
-        int predictionY = y + dy;
-
-        if (predictionX > 0 && predictionX + 60 < 1200 && predictionY > 0 && predictionY + 60 < 900) {
-            x = predictionX;
-            y = predictionY;
-        }
+        x = Math.max(0, Math.min(1200 - 60, x + dx));
+        y = Math.max(0, Math.min(900 - 60, y + dy));
     }
-
 }
