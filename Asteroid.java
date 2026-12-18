@@ -10,7 +10,7 @@ public class Asteroid {
     //instance Variables
     private double x, y;    
     private double dx, dy;  // how far it moves each frame(change in x, change in y)
-    private BufferedImage asteroid;
+    private static final BufferedImage asteroid = loadSprite();
     private int size; // 3 = large, 2 = medium, 1 = small
 
     // constructor for asteroids that tracks coordinantes, size of ast, and its speed in vertical and horizontal
@@ -21,10 +21,14 @@ public class Asteroid {
         this.dx = dx;
         this.dy = dy;
 
+    }
+
+    private static BufferedImage loadSprite() {
         try {
-            asteroid = ImageIO.read(new File("assets/asteroid.png"));
+            return ImageIO.read(new File("assets/asteroid.png"));
         } catch (IOException e) {
             e.printStackTrace();
+            return null;
         }
     }
 
