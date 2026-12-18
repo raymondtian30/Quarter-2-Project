@@ -152,6 +152,7 @@ public class Game {
 		g.drawString("Rounds Won: " + player1Wins, 100, 90);
 		g.drawString("Rounds Won: " + player2Wins, 900, 90);
 		g.drawString("Round " + round, 570, 50);
+		g.drawString("Asteroids: " + asteroidCount, 570, 70);
 	}
 
 	// end screen: shows the winner and each player's stats
