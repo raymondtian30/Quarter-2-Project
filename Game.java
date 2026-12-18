@@ -151,6 +151,8 @@ public class Game {
 		g.drawString("Lives: " + player2.getLives(), 900, 70);
 		g.drawString("Rounds Won: " + player1Wins, 100, 90);
 		g.drawString("Rounds Won: " + player2Wins, 900, 90);
+		g.drawString("Round points: " + (player1.getScore() - player1StartScore), 100, 110);
+		g.drawString("Round points: " + (player2.getScore() - player2StartScore), 900, 110);
 		g.drawString("Round " + round, 570, 50);
 	}
 
