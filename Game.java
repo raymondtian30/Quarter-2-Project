@@ -1,5 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.event.KeyEvent;
 
 
 public class Game {
@@ -211,7 +212,7 @@ public class Game {
 
 		// on the start screen, enter begins level 1
 		if (!started) {
-			if (key == 10) { // enter
+			if (key == KeyEvent.VK_ENTER) { // enter
 				start();
 			}
 			return;
@@ -222,7 +223,7 @@ public class Game {
 		}
 
 		//testing key - skips round to the end when pressed
-		if (key == 57) { // 9
+		if (key == KeyEvent.VK_9) { // 9
 			skipPressed = true; // update() does the skip, so it doesn't happen in the middle of a frame
 		}
 	}
@@ -238,29 +239,29 @@ public class Game {
 	// negative dx = left, positive dx = right, negative dy = up, positive dy = down
 	private void movePlayers() {
 		// player 1: W A S D to move
-		if (keyStates[87]) { // W: up
+		if (keyStates[KeyEvent.VK_W]) { // W: up
 			player1.move(0, -5);
 		}
-		if (keyStates[83]) { // S: down
+		if (keyStates[KeyEvent.VK_S]) { // S: down
 			player1.move(0, 5);
 		}
-		if (keyStates[65]) { // A: left
+		if (keyStates[KeyEvent.VK_A]) { // A: left
 			player1.move(-5, 0);
 		}
-		if (keyStates[68]) { // D: right
+		if (keyStates[KeyEvent.VK_D]) { // D: right
 			player1.move(5, 0);
 		}
 		// player 2: arrow keys to move
-		if (keyStates[38]) { // up arrow
+		if (keyStates[KeyEvent.VK_UP]) { // up arrow
 			player2.move(0, -5);
 		}
-		if (keyStates[40]) { // down arrow
+		if (keyStates[KeyEvent.VK_DOWN]) { // down arrow
 			player2.move(0, 5);
 		}
-		if (keyStates[37]) { // left arrow
+		if (keyStates[KeyEvent.VK_LEFT]) { // left arrow
 			player2.move(-5, 0);
 		}
-		if (keyStates[39]) { // right arrow
+		if (keyStates[KeyEvent.VK_RIGHT]) { // right arrow
 			player2.move(5, 0);
 		}
 	}
@@ -275,11 +276,11 @@ public class Game {
 			player2ShootCooldown--;
 		}
 
-		if (keyStates[32] && player1ShootCooldown == 0) { // space: player 1 shoots
+		if (keyStates[KeyEvent.VK_SPACE] && player1ShootCooldown == 0) { // space: player 1 shoots
 			player1.shoot();
 			player1ShootCooldown = shootDelay;
 		}
-		if (keyStates[76] && player2ShootCooldown == 0) { // l: player 2 shoots
+		if (keyStates[KeyEvent.VK_L] && player2ShootCooldown == 0) { // l: player 2 shoots
 			player2.shoot();
 			player2ShootCooldown = shootDelay;
 		}
