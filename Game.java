@@ -180,7 +180,7 @@ public class Game {
 	private void drawStats(Graphics g, String name, Player p, int wins, int x, int y) {
 		int accuracy = 0;
 		if (p.shotsFired > 0) {
-			accuracy = p.getScore() * 100 / p.shotsFired;
+			accuracy = (int) Math.round(100.0 * p.getScore() / p.shotsFired);
 		}
 
 		g.drawString(name, x, y);
