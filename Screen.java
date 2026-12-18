@@ -9,6 +9,7 @@ public class Screen extends JPanel implements KeyListener {
 
 	// instance variable
 	private Game game;
+	private boolean restartHeld;
 
 
 	public Screen() {
@@ -19,6 +20,12 @@ public class Screen extends JPanel implements KeyListener {
 		game = new Game();
 		// add Key listener
 		addKeyListener(this);
+		addFocusListener(new java.awt.event.FocusAdapter() {
+			@Override
+			public void focusLost(java.awt.event.FocusEvent event) {
+				restartHeld = false;
+			}
+		});
 	}
 
 	@Override
@@ -40,7 +47,9 @@ public class Screen extends JPanel implements KeyListener {
 		int key = e.getKeyCode();
 
 		//when pressing r (restart) after the game has started, make a new game and start it
-		if (key == 82 && game.isStarted()) {
+		if (key == KeyEvent.VK_R && game.isStarted()) {
+			if (restartHeld) return;
+			restartHeld = true;
 			game = new Game();
 			game.start();
 			return;
@@ -52,6 +61,7 @@ public class Screen extends JPanel implements KeyListener {
 
 	// when a key is released, the game marks it as no longer held down
 	public void keyReleased(KeyEvent e) {
+		if (e.getKeyCode() == KeyEvent.VK_R) restartHeld = false;
 		game.keyReleased(e.getKeyCode());
 	}
 
