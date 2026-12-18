@@ -393,11 +393,19 @@ public class Game {
 		}
 	}
 
+	private boolean overlapsSpawn(int x, int y, Player ship) {
+		// Initial asteroids are 90 pixels wide and ships are 60 pixels wide.
+		return x < ship.x + 60 && x + 90 > ship.x && y < ship.y + 60 && y + 90 > ship.y;
+	}
+
 	private void summonAsteroids(int count) {
 		//gives attributes and instantiates asteroids before adding them in addAsteroid()
 		for (int i = 0; i < count; i++) {
-			int x = (int) (Math.random() * 1200);
-			int y = (int) (Math.random() * 900);
+			int x, y;
+			do {
+				x = (int) (Math.random() * 1200);
+				y = (int) (Math.random() * 900);
+			} while (overlapsSpawn(x, y, player1) || overlapsSpawn(x, y, player2));
 			double dx = (Math.random() * 4 - 2) * round; // faster each round(multiplier increases)
 			double dy = (Math.random() * 4 - 2) * round;
 			Asteroid addAst = new Asteroid(x, y, 3, dx, dy);
