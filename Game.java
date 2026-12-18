@@ -31,7 +31,8 @@ public class Game {
 	private int player2ShootCooldown = 0;
 	private int shootDelay = 16;
 
-	private boolean skipPressed = false; // true when 9 was pressed, until update() skips the round
+	private boolean skipPressed = false; // true when 9 was pressed. (set in keypressed). at the start of update
+	//it sets it back to false if it was true, then calls skipRound(), so that testing key 9 is implemented so we can jump around levels
 
 
 
