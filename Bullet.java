@@ -25,7 +25,7 @@ public class Bullet {
 
     // true once the bullet has left the window
     public boolean isOffScreen() {
-        return x < 0 || x > 1200 || y < 0 || y > 900;
+        return x + 25 <= 0 || x - 25 >= 1200 || y + 25 <= 0 || y + 5 >= 900;
     }
 
 
