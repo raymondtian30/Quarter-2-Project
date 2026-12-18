@@ -265,7 +265,7 @@ public class Game {
 		}
 	}
 
-	//this is called every frame, holding space or L keeps shooting, with a delay between shots
+	//this is called every frame(in update), holding space or L keeps shooting, with a delay between shots
 	private void shootPlayers() {
 		//shooting cooldown tracking
 		if (player1ShootCooldown > 0) {
@@ -309,7 +309,7 @@ public class Game {
 			asteroids[i].moveAsteroid();
 		}
 
-		checkHits(player1);
+		checkHits(player1); //handles hits and removes lives
 		checkHits(player2);
 
 		// the round ends when all asteroids are gone, someone runs out of lives, or the ships crash(conditions to end round)

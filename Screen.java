@@ -44,16 +44,19 @@ public class Screen extends JPanel implements KeyListener {
 			game = new Game();
 			game.start();
 			return;
-		}
+		}//move this into method
 
 		// every other key is handled by the game
 		game.keyPressed(key);
+
+		//other keypresses are handled in the game clas in the update method, not screen
+		//update is called in animate.
 	}
 
 	// when a key is released, the game marks it as no longer held down
 	public void keyReleased(KeyEvent e) {
 		game.keyReleased(e.getKeyCode());
-	}
+	}//remove event class from game
 
 	// required by KeyListener, but not used
 	public void keyTyped(KeyEvent e) {}
