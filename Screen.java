@@ -67,6 +67,7 @@ public class Screen extends JPanel implements KeyListener {
 				Thread.sleep(10);    // 10 milliseconds
 			} catch (InterruptedException ex) {
 				Thread.currentThread().interrupt();
+				return;
 			}
 
 			// move everything and check for hits
