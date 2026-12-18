@@ -10,6 +10,7 @@ public class Player {
     public int x, y, lives, score;
     public int shotsFired = 0; // for the end screen stats
 
+    private final int startingLives;
     private BufferedImage ship;
     private BufferedImage laser;
 
@@ -22,6 +23,7 @@ public class Player {
         this.x = x;
         this.y = y;
         this.lives = lives;
+        startingLives = lives;
 
         try {
             ship = ImageIO.read(new File(shipImage));
@@ -92,7 +94,7 @@ public class Player {
     public void reset(int startX, int startY) {
         x = startX;
         y = startY;
-        lives = 3;
+        lives = startingLives;
         bulletCount = 0;
     }
 
