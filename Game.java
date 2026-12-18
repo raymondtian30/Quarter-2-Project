@@ -9,7 +9,14 @@ public class Game {
 	private int round = 1;
 	private boolean started = false; // false while the start screen is showing
 	private boolean gameOver = false;
-	private int loser = 0;
+
+	// rounds each player has won. first to 2 wins the game
+	private int player1Wins = 0;
+	private int player2Wins = 0;
+
+	// each player's score when the round started, to count points from this round only
+	private int player1StartScore = 0;
+	private int player2StartScore = 0;
 
 	private Asteroid[] asteroids = new Asteroid[50]; //50 to account for asteroid splitting
 	private int asteroidCount = 0;
@@ -34,18 +41,9 @@ public class Game {
 	}
 
 
-	//getters methods
-	public Player getPlayer1() {
-		return player1;
-	}//(so we can instantiate the players)
-	public Player getPlayer2() {
-		return player2;
-	}
+	//getter method
 	public boolean isStarted() {
 		return started;
-	}
-	public boolean isGameOver() {
-		return gameOver;
 	}
 
 	// leave the start screen and begin level 1
@@ -83,18 +81,19 @@ public class Game {
 		drawPlayers(g);
 
 		g.setColor(Color.WHITE);
-		g.drawString("ASTEROIDS REMASTERED", 520, 200);
+		g.drawString("Asteroids Remastered", 520, 200);
 		g.drawString("Shoot asteroids to earn points. Big asteroids split into smaller ones after being destroyed.", 340, 250);
 		g.drawString("Getting hit by an asteroid takes away a life. Don't crash into other objects or ships", 340, 270);
-		g.drawString("Player 1: W A S D to move, space to shoot", 340, 310);
-		g.drawString("Player 2: arrow keys to move, L to shoot", 340, 330);
+		g.drawString("Win a round by scoring more points, or if the other player loses all their lives. First to win 2 rounds wins.", 340, 290);
+		g.drawString("Player 1: W A S D to move, space to shoot", 340, 330);
+		g.drawString("Player 2: arrow keys to move, L to shoot", 340, 350);
 
 		// label each ship with their names
-		g.drawString("PLAYER 1", player1.x, player1.y + 80);
-		g.drawString("PLAYER 2", player2.x, player2.y + 80);
+		g.drawString("Player One", player1.x, player1.y + 80);
+		g.drawString("Player Two", player2.x, player2.y + 80);
 
 		g.drawString("Press Enter to start", 530, 580);
-		g.drawString("Press R at any time to restart", 500, 600);
+		g.drawString("Press R during the game to restart", 490, 600);
 	}
 
 	// each round has its own sky color, stars, and planet
@@ -143,53 +142,51 @@ public class Game {
 
 	public void drawText(Graphics g) {
 		g.setColor(Color.WHITE);
-		g.drawString("PLAYER ONE SCORE: " + player1.getScore(), 100, 50);
-		g.drawString("PLAYER TWO SCORE: " + player2.getScore(), 900, 50);
-		g.drawString("LIVES: " + player1.getLives(), 100, 70);
-		g.drawString("LIVES: " + player2.getLives(), 900, 70);
-		g.drawString("ROUND " + round, 570, 50);
+		g.drawString("Player One Score: " + player1.getScore(), 100, 50);
+		g.drawString("Player Two Score: " + player2.getScore(), 900, 50);
+		g.drawString("Lives: " + player1.getLives(), 100, 70);
+		g.drawString("Lives: " + player2.getLives(), 900, 70);
+		g.drawString("Rounds Won: " + player1Wins, 100, 90);
+		g.drawString("Rounds Won: " + player2Wins, 900, 90);
+		g.drawString("Round " + round, 570, 50);
 	}
 
 	// end screen: shows the winner and each player's stats
 	public void drawEndScreen(Graphics g) {
-		String winner = "TIE";
-		if (player1.getScore() > player2.getScore()) {
-			winner = "PLAYER ONE WINS";
+		// whoever won more rounds wins the game
+		String winner = "Tie";
+		if (player1Wins > player2Wins) {
+			winner = "Player One Wins";
 		}
-		if (player2.getScore() > player1.getScore()) {
-			winner = "PLAYER TWO WINS";
-		}
-		if (loser == 1) {
-			winner = "PLAYER TWO WINS";
-		}
-		if (loser == 2) {
-			winner = "PLAYER ONE WINS";
+		if (player2Wins > player1Wins) {
+			winner = "Player Two Wins";
 		}
 
 		g.setColor(Color.WHITE);
-		g.drawString("GAME OVER", 560, 200);
+		g.drawString("Game Over", 560, 200);
 		g.drawString(winner, 545, 230);
 		g.drawString("Round reached: " + round, 545, 270);
 
-		drawStats(g, "PLAYER ONE", player1, 350);
-		drawStats(g, "PLAYER TWO", player2, 750);
+		drawStats(g, "Player One", player1, player1Wins, 350, 340);
+		drawStats(g, "Player Two", player2, player2Wins, 750, 340);
 
 		g.drawString("Press R to restart", 540, 600);
 	}
 
-	// draws one player's stats in a column starting at x
-	private void drawStats(Graphics g, String name, Player p, int x) {
+	// draws one player's stats in a column starting at (x, y)
+	private void drawStats(Graphics g, String name, Player p, int wins, int x, int y) {
 		int accuracy = 0;
 		if (p.shotsFired > 0) {
 			accuracy = p.getScore() * 100 / p.shotsFired;
 		}
 
-		g.drawString(name, x, 340);
-		g.drawString("Score: " + p.getScore(), x, 370);
-		g.drawString("Lives left: " + p.getLives(), x, 390);
-		g.drawString("Shots fired: " + p.shotsFired, x, 410);
-		g.drawString("Asteroids hit: " + p.getScore(), x, 430);
-		g.drawString("Accuracy: " + accuracy + "%", x, 450);
+		g.drawString(name, x, y);
+		g.drawString("Score: " + p.getScore(), x, y + 30);
+		g.drawString("Lives left: " + p.getLives(), x, y + 50);
+		g.drawString("Shots fired: " + p.shotsFired, x, y + 70);
+		g.drawString("Asteroids hit: " + p.getScore(), x, y + 90);
+		g.drawString("Accuracy: " + accuracy + "%", x, y + 110);
+		g.drawString("Rounds won: " + wins, x, y + 130);
 	}
 
 
@@ -305,37 +302,70 @@ public class Game {
 		checkHits(player1);
 		checkHits(player2);
 
-		// start the next round when every asteroid is destroyed
-		if (asteroidCount == 0) {
+		// the round ends when all asteroids are gone, someone runs out of lives, or the ships crash
+		if (asteroidCount == 0 || player1.getLives() == 0 || player2.getLives() == 0 || player1.isTouching(player2)) {
+			endRound();
+		}
+	}
+
+	// gives the round win to the right player, then ends the game or starts the next round
+	private void endRound() {
+		int winner = roundWinner();
+		if (winner == 1) {
+			player1Wins++;
+		}
+		if (winner == 2) {
+			player2Wins++;
+		}
+
+		// the game is over once someone has 2 wins, or after round 3
+		if (player1Wins == 2 || player2Wins == 2 || round == 3) {
+			gameOver = true;
+		} else {
 			nextRound();
 		}
+	}
 
+	// returns 1 or 2 for the player who won this round, or 0 for a tie
+	private int roundWinner() {
+		// if only one player is out of lives, the other player wins
 		if (player1.getLives() == 0 && player2.getLives() > 0) {
-			loser = 1;
+			return 2;
 		}
 		if (player2.getLives() == 0 && player1.getLives() > 0) {
-			loser = 2;
+			return 1;
 		}
 
-		// the game ends if someone runs out of lives or the ships crash
-		if (player1.getLives() == 0 || player2.getLives() == 0 || player1.isTouching(player2)) {
-			gameOver = true;
+		// otherwise, whoever scored more points this round wins
+		int points1 = player1.getScore() - player1StartScore;
+		int points2 = player2.getScore() - player2StartScore;
+		if (points1 > points2) {
+			return 1;
 		}
+		if (points2 > points1) {
+			return 2;
+		}
+		return 0;
 	}
 
-	// go to the next round, or end the game after the last one
+	// start the next round with full lives, ships back at the start, and new asteroids
 	private void nextRound() {
-		if (round == 3) {
-			gameOver = true; // beat the last round, end game
-		} else {
-			round++;
-			summonAsteroids(3 + round * 2); // summon more asteroids as level increases
-		}
+		round++;
+		asteroidCount = 0;
+		player1.reset(400, 400);
+		player2.reset(800, 400);
+		player1StartScore = player1.getScore();
+		player2StartScore = player2.getScore();
+		summonAsteroids(3 + round * 2); // summon more asteroids as level increases
 	}
 
-	// testing key
+	// testing key: goes to the next round without giving anyone a win
 	public void skipRound() {
-		asteroidCount = 0;
+		if (round == 3) {
+			gameOver = true;
+		} else {
+			nextRound();
+		}
 	}
 
 	// a bullet that hits an asteroid splits it and gives the player a point.

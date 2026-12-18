@@ -9,7 +9,7 @@ public class Asteroid {
 
     //instance Variables
     private double x, y;    
-    private double dx, dy;  // how far it moves each frame(change in y, change in x)
+    private double dx, dy;  // how far it moves each frame(change in x, change in y)
     private BufferedImage asteroid;
     private int size; // 3 = large, 2 = medium, 1 = small
 
@@ -48,7 +48,7 @@ public class Asteroid {
 
     }
 
-    // breaks into 2 smaller asteroids that branch off 45 degrees to each side
+    // breaks into 2 smaller asteroids that branch off 45 to 60 degrees to each side
     // returns an empty array if it is already the smallest size
     public Asteroid[] split() {
         if (size <= 1) {
@@ -65,7 +65,7 @@ public class Asteroid {
         double speed = Math.sqrt(dx * dx + dy * dy); 
 
 
-        // turn 45 degrees each way (reference angle is the angle calculated above)
+        // turn 45 to 60 degrees each way (reference angle is the angle calculated above)
         int angleShift = (int)(Math.random() * 16) + 45;
         
         double leftAngle = angle + Math.toRadians(angleShift);

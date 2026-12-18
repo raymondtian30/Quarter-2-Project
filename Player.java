@@ -87,6 +87,14 @@ public class Player {
         return lives;
     }
 
+    // put the ship back at the start with full lives and no bullets, for a new round
+    public void reset(int startX, int startY) {
+        x = startX;
+        y = startY;
+        lives = 3;
+        bulletCount = 0;
+    }
+
     public void loseLife(){
         if (lives > 0) lives--;
     }
