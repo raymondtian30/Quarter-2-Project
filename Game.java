@@ -31,6 +31,8 @@ public class Game {
 	private int player2ShootCooldown = 0;
 	private int shootDelay = 16;
 
+	private boolean skipPressed = false; // true when 9 was pressed, until update() skips the round
+
 
 
 	public Game() {
@@ -220,7 +222,7 @@ public class Game {
 
 		//testing key - skips round to the end when pressed
 		if (key == 57) { // 9
-			skipRound();
+			skipPressed = true; // update() does the skip, so it doesn't happen in the middle of a frame
 		}
 	}
 
@@ -289,6 +291,13 @@ public class Game {
 	public void update() {
 		if (!started || gameOver) {
 			return; // nothing moves on the start screen or after the game ends
+		}
+
+		// testing key was pressed, so skip to the next round and start fresh next frame
+		if (skipPressed) {
+			skipPressed = false;
+			skipRound();
+			return;
 		}
 
 		movePlayers();
