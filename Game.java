@@ -361,6 +361,8 @@ public class Game {
 	// start the next round with full lives, ships back at the start, and new asteroids
 	private void nextRound() {
 		round++;
+		player1ShootCooldown = 0;
+		player2ShootCooldown = 0;
 		asteroidCount = 0;
 		player1.reset(400, 400);
 		player2.reset(800, 400);
