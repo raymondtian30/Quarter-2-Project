@@ -34,7 +34,7 @@ public class Player {
 
     // draw the ship and its bullets
     public void draw(Graphics g) {
-        g.drawImage(ship, x, y, 60, 60, null);
+        g.drawImage(ship, x, y, 60, 60, null); // null because image is already loaded, won't comile without it
         for (int i = 0; i < bulletCount; i++) {
             bullets[i].draw(g);
         }
@@ -44,6 +44,7 @@ public class Player {
     // shoot a bullet from the center of the ship (if there is room for one)
     public void shoot() {
         if (bulletCount < bullets.length) {//control to make sure there are no infitine bullets (limited)
+        //compares bullets on the screen versus array size. only shoots if there is an empty spot in the array, otherwise doesnt
             bullets[bulletCount] = new Bullet(x + 30, y + 30, laser);
             bulletCount++;
             shotsFired++;
@@ -76,7 +77,7 @@ public class Player {
     // remove bullet i by moving the last bullet into its spot
     private void removeBullet(int i) {
         bulletCount--;
-        bullets[i] = bullets[bulletCount];
+        bullets[i] = bullets[bulletCount]; //bullets[bulletCount-1] is moved to position i. order doesn't matter
     }
 
     public int getScore(){
@@ -96,7 +97,9 @@ public class Player {
     }
 
     public void loseLife(){
-        if (lives > 0) lives--;
+        if (lives > 0){
+            lives--;
+        } 
     }
 
     // true if this ship overlaps with any asteroid

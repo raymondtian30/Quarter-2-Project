@@ -100,8 +100,8 @@ public class Asteroid {
         g.drawImage(asteroid, (int) x, (int) y, size * 30, size * 30, null);
     }
     public boolean overlaps(int bx, int by, int w, int h) {
-        boolean overlapX = bx < x + getWidth() && x < bx + w;
-        boolean overlapY = by < y + getWidth() && y < by + h;
-        return overlapX && overlapY;
+        boolean overlapsX = bx < x + getWidth() && x < bx + w;//horizontal checks
+        boolean overlapsY = by < y + getWidth() && y < by + h;//vertical checks
+        return overlapsX && overlapsY;//returns true if both of these conditions are true
     }
 }

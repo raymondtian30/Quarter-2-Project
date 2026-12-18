@@ -384,10 +384,11 @@ public class Game {
 	}
 
 	private void summonAsteroids(int count) {
+		//gives attributes and instantiates asteroids before adding them in addAsteroid()
 		for (int i = 0; i < count; i++) {
 			int x = (int) (Math.random() * 1200);
 			int y = (int) (Math.random() * 900);
-			double dx = (Math.random() * 4 - 2) * round; // faster each round
+			double dx = (Math.random() * 4 - 2) * round; // faster each round(multipier increases)
 			double dy = (Math.random() * 4 - 2) * round;
 			Asteroid addAst = new Asteroid(x, y, 3, dx, dy);
 			addAsteroid(addAst);
@@ -398,16 +399,17 @@ public class Game {
 	// add and remove and split asteroids
 
 	private void addAsteroid(Asteroid a) {
-		if (asteroidCount < asteroids.length) {
+		if (asteroidCount < asteroids.length){//makes sure asteroid quantity is less than 50 
 			asteroids[asteroidCount] = a; //new asteroid in the asteroids array
 			asteroidCount++;
 		}
 	}
 
-	// remove asteroid i by moving the last asteroid into its spot(eradicating it)
+	// remove asteroid i by moving the last asteroid in the array into its spot(eradicating it)
 	private void removeAsteroid(int i) {
 		asteroidCount--;
 		asteroids[i] = asteroids[asteroidCount];
+		
 	}
 	
 
@@ -415,7 +417,7 @@ public class Game {
 	private void splitAsteroid(int i) {
 		Asteroid[] pieces = asteroids[i].split();
 		removeAsteroid(i);
-		for (int p = 0; p < pieces.length; p++) {
+		for (int p = 0; p < pieces.length; p++) { //pieces.length will always be either zero or two, depending on its superior asteroid
 			addAsteroid(pieces[p]);
 		}
 	}
