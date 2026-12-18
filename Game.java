@@ -337,7 +337,7 @@ public class Game {
 		}
 
 		// otherwise, whoever scored more points this round wins
-		int points1 = player1.getScore() - player1StartScore; //score at start of round (adds up between rounds)
+		int points1 = player1.getScore() - player1StartScore; // start score is the score at the start of each round (score adds up between rounds)
 		int points2 = player2.getScore() - player2StartScore;
 		if (points1 > points2) {
 			return 1;
