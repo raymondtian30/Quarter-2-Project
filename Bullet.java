@@ -9,7 +9,7 @@ public class Bullet {
     private int x, y;
     private BufferedImage laser;
 
-    // constructor: starts at (x, y) and is drawn with the shooter's laser image
+    // constructor starts at (x, y) and is drawn with the shooter's laser image
     public Bullet(int x, int y, BufferedImage laser) {
         this.x = x;
         this.y = y;
@@ -17,13 +17,13 @@ public class Bullet {
     }
 
 
-    // move the bullet 10 pixels straight up
+    // move the bullet 15 pixels straight up(also controls speed)
     public void move() {
-        y -= 15;
+        y -= 15; //change this to change bullet speed. dont go above 60.
     }
 
 
-    // true once the bullet has left the 1200x900 window
+    // true once the bullet has left the window
     public boolean isOffScreen() {
         return x < 0 || x > 1200 || y < 0 || y > 900;
     }

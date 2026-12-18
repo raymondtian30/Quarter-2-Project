@@ -57,8 +57,8 @@ public class Asteroid {
 
         /* 
         basically, we create a vector movement that tracks the movement of the asteroid after it is shot
-        atan2 is arctan, but automatically figures out quandrant so no need to account for that
-        speed is basically how you would calc magnitude of a normal vector
+        atan2 is arctangent, but automatically figures out quadrant so no need to account for that
+        speed is basically how you would calculate magnitude of a normal vector
         */ 
 
         double angle = Math.atan2(dy,dx);
@@ -102,7 +102,6 @@ public class Asteroid {
     public void draw(Graphics g) {
         g.drawImage(asteroid, (int) x, (int) y, size * 30, size * 30, null);
     }
-    // true if a box (top-left at bx, by, size w x h) overlaps the asteroid
     public boolean overlaps(int bx, int by, int w, int h) {
         boolean overlapX = bx < x + getWidth() && x < bx + w;
         boolean overlapY = by < y + getWidth() && y < by + h;

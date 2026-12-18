@@ -72,9 +72,6 @@ public class Screen extends JPanel implements KeyListener {
 			// move everything and check for hits
 			game.update();
 
-			/* Repaint the graphics drawn. You MUST have this in your code
-			because each time an object is moved, the panel needs to
-			be updated. */
 			repaint();
 		}
 	}

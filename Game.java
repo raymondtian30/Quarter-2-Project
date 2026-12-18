@@ -22,7 +22,7 @@ public class Game {
 	// frames left before each player can shoot again
 	private int player1ShootCooldown = 0;
 	private int player2ShootCooldown = 0;
-	private int SHOOT_DELAY = 16; // update() runs about 100 times a second, so about 6 shots per second
+	private int shootDelay = 16;
 
 
 
@@ -72,6 +72,7 @@ public class Game {
 			return;
 		}
 
+		drawBackground(g);
 		drawText(g);
 		drawPlayers(g);
 		drawAsteroids(g);
@@ -94,6 +95,39 @@ public class Game {
 
 		g.drawString("Press Enter to start", 530, 580);
 		g.drawString("Press R at any time to restart", 500, 600);
+	}
+
+	// each round has its own sky color, stars, and planet
+	public void drawBackground(Graphics g) {
+		// sky color
+		if (round == 1) {
+			g.setColor(Color.BLACK);
+		} else if (round == 2) {
+			g.setColor(new Color(0, 0, 60)); // dark blue
+		} else {
+			g.setColor(new Color(60, 0, 0)); // dark red
+		}
+		g.fillRect(0, 0, 1200, 900);
+
+		// stars in rows and columns, 100 pixels apart
+		g.setColor(Color.WHITE);
+		for (int x = 50; x < 1200; x += 100) {
+			for (int y = 50; y < 900; y += 100) {
+				g.fillRect(x, y, 2, 2);
+			}
+		}
+
+		// planet
+		if (round == 1) {
+			g.setColor(Color.GRAY);
+			g.fillOval(950, 650, 120, 120);
+		} else if (round == 2) {
+			g.setColor(Color.ORANGE);
+			g.fillOval(100, 600, 180, 180);
+		} else {
+			g.setColor(Color.RED);
+			g.fillOval(850, 100, 250, 250);
+		}
 	}
 
 	public void drawPlayers(Graphics g) {
@@ -243,11 +277,11 @@ public class Game {
 
 		if (keyStates[32] && player1ShootCooldown == 0) { // space: player 1 shoots
 			player1.shoot();
-			player1ShootCooldown = SHOOT_DELAY;
+			player1ShootCooldown = shootDelay;
 		}
 		if (keyStates[76] && player2ShootCooldown == 0) { // l: player 2 shoots
 			player2.shoot();
-			player2ShootCooldown = SHOOT_DELAY;
+			player2ShootCooldown = shootDelay;
 		}
 	}
 
@@ -299,16 +333,14 @@ public class Game {
 		}
 	}
 
-	// testing key: clear this round's asteroids and skip ahead
-	// update() sees no asteroids left and calls nextRound() itself
+	// testing key
 	public void skipRound() {
 		asteroidCount = 0;
 	}
 
 	// a bullet that hits an asteroid splits it and gives the player a point.
-	// an asteroid that hits the ship takes a life and is destroyed
-	// (not split, or the pieces would hit the ship again right away).
-	// counts backwards because removing moves the last asteroid into the empty spot.
+	// an asteroid that hits the ship takes a life and is removed.
+	// loops backwards because asteroids get removed.
 	private void checkHits(Player p) {
 		for (int i = asteroidCount - 1; i >= 0; i--) {
 			if (p.bulletHit(asteroids[i])) {
