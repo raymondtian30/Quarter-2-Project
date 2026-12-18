@@ -90,9 +90,6 @@ public class Asteroid {
     public int getY() { 
         return (int) y; 
     }
-    public int getSize() { 
-        return size; 
-    }
     public int getWidth() { 
         return size * 30; 
     }

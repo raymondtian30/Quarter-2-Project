@@ -40,13 +40,4 @@ public class Bullet {
         return a.overlaps(x - 25, y + 5, 20, 20) || a.overlaps(x + 5, y + 5, 20, 20);
     }
 
-    //getters
-    public int getX() {
-        return x;
-    }
-
-    public int getY() {
-        return y;
-    }
-
 }
