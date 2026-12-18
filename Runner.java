@@ -11,6 +11,7 @@ public class Runner {
 		Screen panel = new Screen();
 		
 		frame.add(panel);
+		frame.setResizable(false);
 		frame.pack();
 		frame.setVisible(true);
 		panel.animate();
