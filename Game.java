@@ -302,7 +302,7 @@ public class Game {
 		checkHits(player1);
 		checkHits(player2);
 
-		// the round ends when all asteroids are gone, someone runs out of lives, or the ships crash
+		// the round ends when all asteroids are gone, someone runs out of lives, or the ships crash(conditions to end round)
 		if (asteroidCount == 0 || player1.getLives() == 0 || player2.getLives() == 0 || player1.isTouching(player2)) {
 			endRound();
 		}
@@ -337,7 +337,7 @@ public class Game {
 		}
 
 		// otherwise, whoever scored more points this round wins
-		int points1 = player1.getScore() - player1StartScore;
+		int points1 = player1.getScore() - player1StartScore; //score at start of round (adds up between rounds)
 		int points2 = player2.getScore() - player2StartScore;
 		if (points1 > points2) {
 			return 1;
