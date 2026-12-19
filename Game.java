@@ -24,8 +24,6 @@ public class Game {
 	private String player2ImagePath = "assets/redspaceship.png";
 	private String shootImage1 = "assets/LaserShot3.png", shootImage2 = "assets/redLaserShot.png";
 
-	private boolean[] keyStates = new boolean[256]; // true while a key is held down, indexed by key code
-
 	// frames left before each player can shoot again
 	private int player1ShootCooldown = 0;
 	private int player2ShootCooldown = 0;
@@ -44,9 +42,21 @@ public class Game {
 	}
 
 
-	//getter method
+	//getter methods for screen, so we can call methods in animate
 	public boolean isStarted() {
 		return started;
+	}
+
+	public boolean isGameOver() {
+		return gameOver;
+	}
+
+	public Player getPlayer1() {
+		return player1;
+	}
+
+	public Player getPlayer2() {
+		return player2;
 	}
 
 	// leave the start screen and begin level 1
@@ -195,20 +205,8 @@ public class Game {
 
 	// key handling
 
-	// when a key is pressed its state as pressed is contained by a boolean
-	//allows for multiplayer keylistening
+	// handles keys that do something once when pressed (Screen ignores repeats while a key is held down)
 	public void keyPressed(int key) {
-		// make sure the key code is within the array
-		if (key < 0 || key >= keyStates.length) {
-			return;
-		}
-
-		// ignore repeats while the key is held down
-		if (keyStates[key]) {
-			return;
-		}
-		keyStates[key] = true;
-
 		// on the start screen, enter begins level 1
 		if (!started) {
 			if (key == 10) { // enter
@@ -218,55 +216,17 @@ public class Game {
 		}
 
 		if (gameOver) {
-			return; // no moving or shooting after the game ends
+			return; // keys do nothing after the game ends
 		}
 
-		//testing key - skips round to the end when pressed
+		//testing key - skips to the next round
 		if (key == 57) { // 9
 			skipPressed = true; // update() does the skip, so it doesn't happen in the middle of a frame
 		}
 	}
 
-	// when a key is released, mark it as no longer held down
-	public void keyReleased(int key) {
-		if (key >= 0 && key < keyStates.length) {
-			keyStates[key] = false;
-		}
-	}
-
-	//this is called every frame, moves the players for every key held down
-	// negative dx = left, positive dx = right, negative dy = up, positive dy = down
-	private void movePlayers() {
-		// player 1: W A S D to move
-		if (keyStates[87]) { // W: up
-			player1.move(0, -5);
-		}
-		if (keyStates[83]) { // S: down
-			player1.move(0, 5);
-		}
-		if (keyStates[65]) { // A: left
-			player1.move(-5, 0);
-		}
-		if (keyStates[68]) { // D: right
-			player1.move(5, 0);
-		}
-		// player 2: arrow keys to move
-		if (keyStates[38]) { // up arrow
-			player2.move(0, -5);
-		}
-		if (keyStates[40]) { // down arrow
-			player2.move(0, 5);
-		}
-		if (keyStates[37]) { // left arrow
-			player2.move(-5, 0);
-		}
-		if (keyStates[39]) { // right arrow
-			player2.move(5, 0);
-		}
-	}
-
 	//this is called every frame(in update), holding space or L keeps shooting, with a delay between shots
-	private void shootPlayers() {
+	private void shootPlayers(boolean[] keyStates) {
 		//shooting cooldown tracking
 		if (player1ShootCooldown > 0) {
 			player1ShootCooldown--;
@@ -288,21 +248,20 @@ public class Game {
 
 	// game logic
 
-	// runs one frame of the game
-	public void update() {
+	// runs one frame of the game. keyStates come from screen
+	public void update(boolean[] keyStates) {
 		if (!started || gameOver) {
 			return; // nothing moves on the start screen or after the game ends
 		}
 
-		// testing key was pressed, so skip to the next round and start fresh next frame
+		// testing key skips to the next round and start fresh 
 		if (skipPressed) {
 			skipPressed = false;
 			skipRound();
 			return;
 		}
 
-		movePlayers();
-		shootPlayers();
+		shootPlayers(keyStates);
 		player1.moveBullets();
 		player2.moveBullets();
 		for (int i = 0; i < asteroidCount; i++) {
@@ -366,10 +325,10 @@ public class Game {
 		player2.reset(800, 400);
 		player1StartScore = player1.getScore();
 		player2StartScore = player2.getScore();
-		summonAsteroids(3 + round * 2); // summon more asteroids as level increases
+		summonAsteroids(3 + round * 2); // summon more asteroids as level increases(multiplier)
 	}
 
-	// testing key: goes to the next round without giving anyone a win
+	// testing key logic method. goes to the next round without giving anyone a win
 	public void skipRound() {
 		if (round == 3) {
 			gameOver = true;
@@ -380,7 +339,6 @@ public class Game {
 
 	// a bullet that hits an asteroid splits it and gives the player a point.
 	// an asteroid that hits the ship takes a life and is removed.
-	// loops backwards because asteroids get removed.
 	private void checkHits(Player p) {
 		for (int i = asteroidCount - 1; i >= 0; i--) {
 			if (p.bulletHit(asteroids[i])) {
