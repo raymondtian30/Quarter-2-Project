@@ -56,7 +56,7 @@ public class Screen extends JPanel implements KeyListener {
 			game = new Game();
 			game.start();
 			return;
-		}//move this into method
+		}
 
 		// every other key is handled by the game
 		game.keyPressed(key);
